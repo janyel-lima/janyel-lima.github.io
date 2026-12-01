@@ -10,12 +10,14 @@ const { t } = useI18n();
 const sfx = useSfx();
 const { isEldenMode } = useTheme();
 
-const visible = ref(false);
+const visible = ref(true);
 const accepted = ref(false);
 const declined = ref(false);
 
 function onScroll() {
-  visible.value = window.scrollY > 300;
+  if (window.scrollY > 300) {
+    visible.value = true;
+  }
 }
 
 function accept() {

@@ -134,39 +134,102 @@ export interface Skill {
   animTrack?: CombatAnimTrack;
 }
 
+export type ArtifactTier = 'prototype' | 'mvp' | 'complete';
+
+export type ShopCategoryTab =
+  | 'consumables'
+  | 'buffs'
+  | 'weapons'
+  | 'armor_accessories'
+  | 'relics';
+
+export type BlessingOrCursePassiveId =
+  | 'bless-first-strike-shield'
+  | 'bless-arcane-flow'
+  | 'bless-crit-surge'
+  | 'bless-coffee-regen'
+  | 'bless-limit-catalyst'
+  | 'bless-iron-focus'
+  | 'curse-endless-meeting'
+  | 'curse-mp-leak'
+  | 'curse-fragile-deploy'
+  | 'curse-impostor-fog'
+  | 'curse-burnout-echo';
+
+export interface BlessingOrCurse {
+  id: string;
+  name: string;
+  kind: 'blessing' | 'curse';
+  description: string;
+  flavorText: string;
+  statModifiers: Partial<StatBlock>;
+  passiveId?: BlessingOrCursePassiveId;
+}
+
+export type ExplorationEventCategory = 'doc' | 'loot' | 'blessing_curse' | 'stat_boost';
+
+export interface InvestigationOption {
+  id: string;
+  statKey: SavingThrowStat;
+  label: string;
+  dc: number;
+}
+
+export interface RunMysterySpotAssignment {
+  spotId: string;
+  category: ExplorationEventCategory;
+  docId?: string;
+  blessingId?: string;
+  curseId?: string;
+  statBoost?: {
+    label: string;
+    bonuses: Partial<StatBlock>;
+    goldBonus?: number;
+  };
+  dcOffset: number;
+}
+
 export interface Artifact {
   id: string;
   name: string;
   npcId: NpcId;
   slot: EquipSlot;
   affinity: AffinityType | 'hybrid';
-  rarity: 'legendary';
+  rarity: 'legendary' | 'mvp' | 'prototype' | 'common' | 'magic';
   weaponStyle?: 'one-handed' | 'two-handed' | 'bow' | 'focus';
   statBonuses: Partial<StatBlock>;
   passiveTag?: string;
   exclusiveSkillId?: string;
   lore: string;
   pairArtifactId?: string; // usado quando Empunhadura Dupla gera par na Mão 2
+  isPrototype?: boolean;   // relíquia incompleta (0.5 peso no Boss)
+  isMvp?: boolean;         // relíquia MVP (0.8 peso no Boss)
+  difficultyWeight?: number; // 1.0 completo/lendário, 0.8 MVP, 0.5 protótipo, 0.0 loja
 }
 
 export interface ShopItem {
   id: string;
   name: string;
   category: 'consumable' | 'buff' | 'relic' | 'gear';
+  shopTab?: ShopCategoryTab;
   price: number;
   description: string;
   requiredNpcId?: NpcId; // se definido, aparece apenas quando este NPC está na run
+  rotatingPool?: boolean; // se true, participa da rotação aleatória por run
   maxStock: number;
   gearSlot?: EquipSlot;
+  gearWeaponStyle?: 'one-handed' | 'two-handed' | 'bow' | 'focus';
   gearBonuses?: Partial<StatBlock>;
   effect: {
     healHp?: number;
     healMp?: number;
     cureDebuffs?: boolean;
+    purifyCurse?: boolean;
     limitGain?: number;
     tempAtkPct?: number;
     tempMagPct?: number;
     tempDefPct?: number;
+    tempSpdPct?: number;
     durationTurns?: number;
     revive?: boolean;
   };
@@ -198,7 +261,9 @@ export interface Player {
   baseStats: StatBlock;
   affinities: Record<AffinityType, number>;
   skills: string[];
+  blessingsAndCurses: BlessingOrCurse[];
   equipment: EquipmentLoadout;
+  gearStash: Artifact[];
   inventory: InventoryItem[];
   artifactsCollected: string[];
   position: { x: number; y: number }; // coordenadas normalizadas (0.0 .. 1.0)
@@ -206,14 +271,39 @@ export interface Player {
   currentZone: MapZoneId;
 }
 
-export type QuestStatus = 'locked' | 'available' | 'active' | 'ready-to-turn-in' | 'completed';
+export type SavingThrowStat = 'atk' | 'mag' | 'spd';
+
+export interface QuestApproachOption {
+  id: string;
+  label: string;
+  styleTag: string;
+  statKey: SavingThrowStat;
+  dc: number;
+  impressesBossOnSuccess?: boolean;
+  affinityBoost?: AffinityType;
+}
+
+export type QuestOutcome = 'completed_full' | 'completed_mvp' | 'completed_partial' | 'failed';
+
+export type QuestStatus =
+  | 'locked'
+  | 'available'
+  | 'active'
+  | 'ready-to-turn-in'
+  | 'completed'
+  | 'completed_full'
+  | 'completed_mvp'
+  | 'completed_partial'
+  | 'failed';
 
 export interface QuestObjective {
   id: string;
+  stepIndex?: 0 | 1 | 2;
   description: string;
   interactableId?: string;
   targetZoneId?: MapZoneId;
   completed: boolean;
+  result?: 'pending' | 'passed' | 'failed';
 }
 
 export interface Quest {
@@ -225,9 +315,15 @@ export interface Quest {
   unlocksDoorId?: string;
   bossTriggerStep?: string;
   objectives: QuestObjective[];
+  subObjectivesPassed?: number; // 0..3 -> 0=Falha, 1=Protótipo, 2=MVP, 3=Completo
   rewardGold: number;
+  rewardGoldRange: [number, number];
   rewardSkillId: string;
   rewardArtifactPoolIds: string[]; // 3 artefatos lendários do NPC para Smart-Match
+  bossImpressed?: boolean;
+  earnedGold?: number;
+  bonusGold?: number;
+  outcomeNote?: string;
 }
 
 export interface NPC {
@@ -266,6 +362,14 @@ export interface CrossTalkEntry {
   lines: CrossTalkLine[];
 }
 
+export type PlayerCombatActionTag =
+  | 'attack'
+  | 'skill-magic'
+  | 'skill-physical'
+  | 'defend'
+  | 'item'
+  | 'limit';
+
 export interface BossMove {
   id: string;
   name: string;
@@ -273,6 +377,12 @@ export interface BossMove {
   powerMultiplier: number;
   mpCost: number;
   hitCount?: number;
+  damageVariance?: [number, number];
+  pierceDefend?: boolean;
+  drainPlayerMp?: number;
+  restoreBossMp?: number;
+  healBossHpPct?: number;
+  selfBuffAtkMagPct?: number;
   expression: BossExpression;
   animTrack: CombatAnimTrack;
   quote: string;
@@ -313,14 +423,26 @@ export interface MapDoor {
 export interface MapInteractable {
   id: string;
   name: string;
-  kind: 'quest-item' | 'vending-machine' | 'boss-desk' | 'lore-terminal';
+  kind:
+    | 'quest-item'
+    | 'vending-machine'
+    | 'boss-desk'
+    | 'lore-terminal'
+    | 'lore-note'
+    | 'loot-cache'
+    | 'mystery-event';
   zoneId: MapZoneId;
   position: { x: number; y: number };
   radius: number;
+  structureLabel?: string; // ex: "Estante do Lounge", "Balcão ORION CORP"
   requiredNpcId?: NpcId; // apenas visível se este NPC estiver na run
   absentNpcId?: NpcId;   // ex: Vending Machine Arcana aparece apenas se 'kael' NÃO estiver na run
   promptLabel: string;
   description: string;
+  loreTitle?: string;
+  loreBody?: string;
+  loreAffinity?: AffinityType;
+  loreGoldBonus?: number;
 }
 
 export interface MapZone {
@@ -337,6 +459,13 @@ export interface DialogueChoice {
   affinityBoost?: AffinityType;
   nextLineIndex?: number;
   actionTag?: string;
+  impressBoss?: boolean;
+  questOutcome?: QuestOutcome;
+  questNpcId?: NpcId;
+  questStepIndex?: number;
+  approachOption?: QuestApproachOption;
+  investigationSpotId?: string;
+  investigationOption?: InvestigationOption;
 }
 
 export interface DialogueLine {
@@ -346,6 +475,17 @@ export interface DialogueLine {
   bossExpression?: BossExpression;
   text: string;
   choices?: DialogueChoice[];
+}
+
+export interface RpgProfileMeta {
+  version: string;
+  totalRunsStarted: number;
+  totalVictories: number;
+  totalDefeats: number;
+  knownNpcIds: NpcId[];
+  metBossBefore: boolean;
+  lastRunOutcome?: 'victory' | 'defeat';
+  bestArtifactWeight: number;
 }
 
 export interface SaveState {
@@ -358,7 +498,14 @@ export interface SaveState {
   unlockedDoorIds: string[];
   triggeredCrossTalks: string[];
   triggeredBossAppearances: string[];
+  discoveredSpotIds: string[];
+  runExplorationEvents?: Record<string, RunMysterySpotAssignment>;
   shopStock: Record<string, number>;
+  metNpcIds?: NpcId[];
+  knownNpcIdsAtRunStart?: NpcId[];
+  bossAttemptsInRun?: number;
+  isRerun?: boolean;
+  previousRunOutcome?: 'victory' | 'defeat';
   completedEnding?: EndingType;
   playTimeSeconds: number;
 }

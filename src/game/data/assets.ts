@@ -23,6 +23,8 @@ export interface WalkFrameSpec {
   col: number;
   row: number;
   flipX: boolean;
+  /** Recorte exato em pixels (evita margens vazias de folhas widescreen 1536x1024) */
+  cropRect?: { sx: number; sy: number; sw: number; sh: number };
 }
 
 export interface ProtagonistAssetConfig {
@@ -39,6 +41,9 @@ export interface ProtagonistAssetConfig {
     directionIndex: Record<Direction, number>;
     /** protag-f-a espelha horizontalmente a coluna da esquerda (C1) ao andar para a direita */
     flipXOnDirection?: Partial<Record<Direction, boolean>>;
+    /** Limites [min, max] em pixels de cada coluna e linha para recorte exato sem margens vazias */
+    colBounds: readonly (readonly [number, number])[];
+    rowBounds: readonly (readonly [number, number])[];
   };
   combatSheet: SpriteSheetMeta & {
     vfxTheme: string;
@@ -51,6 +56,19 @@ export interface CombatTrackFrames {
   endCol: number;
   fps: number;
   loop: boolean;
+}
+
+export interface CombatCropRect {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+  refRowH: number;
+}
+
+export interface CombatSheetBounds {
+  rowBounds: readonly (readonly [number, number])[];
+  rowXSplits: readonly (readonly number[])[];
 }
 
 // ----------------------------------------------------------------------------
@@ -155,6 +173,18 @@ export const PROTAGONIST_ASSETS: Record<ProtagonistId, ProtagonistAssetConfig> =
         right: 2,
         up: 3,
       },
+      colBounds: [
+        [380, 526],
+        [605, 752],
+        [829, 975],
+        [1053, 1199],
+      ],
+      rowBounds: [
+        [4, 248],
+        [253, 501],
+        [512, 758],
+        [769, 1018],
+      ],
     },
     combatSheet: {
       src: GAME_ASSET_PATHS.protagMACombat,
@@ -186,6 +216,18 @@ export const PROTAGONIST_ASSETS: Record<ProtagonistId, ProtagonistAssetConfig> =
       flipXOnDirection: {
         right: true,
       },
+      colBounds: [
+        [129, 297],
+        [426, 586],
+        [688, 855],
+        [939, 1104],
+      ],
+      rowBounds: [
+        [2, 304],
+        [308, 614],
+        [619, 924],
+        [935, 1242],
+      ],
     },
     combatSheet: {
       src: GAME_ASSET_PATHS.protagFACombat,
@@ -213,6 +255,18 @@ export const PROTAGONIST_ASSETS: Record<ProtagonistId, ProtagonistAssetConfig> =
         right: 2,
         up: 3,
       },
+      colBounds: [
+        [44, 244],
+        [298, 491],
+        [546, 740],
+        [796, 988],
+      ],
+      rowBounds: [
+        [2, 344],
+        [390, 721],
+        [770, 1104],
+        [1148, 1492],
+      ],
     },
     combatSheet: {
       src: GAME_ASSET_PATHS.protagMBCombat,
@@ -240,6 +294,18 @@ export const PROTAGONIST_ASSETS: Record<ProtagonistId, ProtagonistAssetConfig> =
         right: 2,
         up: 3,
       },
+      colBounds: [
+        [326, 503],
+        [593, 763],
+        [843, 1010],
+        [1098, 1267],
+      ],
+      rowBounds: [
+        [7, 258],
+        [257, 501],
+        [502, 745],
+        [745, 1005],
+      ],
     },
     combatSheet: {
       src: GAME_ASSET_PATHS.protagFBCombat,
@@ -277,6 +343,18 @@ export const BOSS_ASSETS = {
       up: 2,
       right: 3,
     } as Record<Direction, number>,
+    colBounds: [
+      [304, 470],
+      [564, 730],
+      [823, 992],
+      [1077, 1249],
+    ] as const,
+    rowBounds: [
+      [2, 250],
+      [255, 503],
+      [511, 758],
+      [765, 1011],
+    ] as const,
   },
   combatSheet: {
     src: GAME_ASSET_PATHS.bossCombat,
@@ -312,6 +390,17 @@ export const NPC_SPRITE_MAP: Record<
 // ----------------------------------------------------------------------------
 // 6. RESOLUTORES DE FRAMES (OVERWORLD & COMBATE 9x6)
 // ----------------------------------------------------------------------------
+function buildCropRect(
+  colBounds: readonly (readonly [number, number])[],
+  rowBounds: readonly (readonly [number, number])[],
+  col: number,
+  row: number,
+) {
+  const [x0, x1] = colBounds[col];
+  const [y0, y1] = rowBounds[row];
+  return { sx: x0, sy: y0, sw: x1 - x0, sh: y1 - y0 };
+}
+
 export function resolveProtagonistWalkFrame(
   protagonistId: ProtagonistId,
   direction: Direction,
@@ -330,6 +419,7 @@ export function resolveProtagonistWalkFrame(
       row: dirIdx,
       col: safeStep,
       flipX,
+      cropRect: buildCropRect(cfg.colBounds, cfg.rowBounds, safeStep, dirIdx),
     };
   }
 
@@ -341,24 +431,27 @@ export function resolveProtagonistWalkFrame(
     col: dirIdx,
     row: safeStep,
     flipX,
+    cropRect: buildCropRect(cfg.colBounds, cfg.rowBounds, dirIdx, safeStep),
   };
 }
 
 export function resolveBossWalkFrame(direction: Direction, frameStep: number): WalkFrameSpec {
   const cfg = BOSS_ASSETS.walkSheet;
   const safeStep = ((Math.floor(frameStep) % 4) + 4) % 4;
+  const row = cfg.directionIndex[direction];
   return {
     src: cfg.src,
     cols: cfg.cols,
     rows: cfg.rows,
-    row: cfg.directionIndex[direction],
+    row,
     col: safeStep,
     flipX: false,
+    cropRect: buildCropRect(cfg.colBounds, cfg.rowBounds, safeStep, row),
   };
 }
 
 export const PROTAGONIST_COMBAT_TRACKS: Record<CombatAnimTrack, CombatTrackFrames> = {
-  idle: { row: 0, startCol: 0, endCol: 3, fps: 6, loop: true },
+  idle: { row: 0, startCol: 0, endCol: 0, fps: 1, loop: true },
   stepForward: { row: 0, startCol: 4, endCol: 8, fps: 10, loop: false },
   defend: { row: 1, startCol: 0, endCol: 4, fps: 8, loop: false },
   dodge: { row: 1, startCol: 5, endCol: 8, fps: 12, loop: false },
@@ -367,12 +460,12 @@ export const PROTAGONIST_COMBAT_TRACKS: Record<CombatAnimTrack, CombatTrackFrame
   magicCast: { row: 4, startCol: 0, endCol: 8, fps: 11, loop: false },
   limitBreak: { row: 4, startCol: 4, endCol: 8, fps: 10, loop: false },
   hurt: { row: 5, startCol: 0, endCol: 3, fps: 10, loop: false },
-  critical: { row: 5, startCol: 4, endCol: 5, fps: 4, loop: true },
+  critical: { row: 0, startCol: 0, endCol: 0, fps: 1, loop: true },
   defeated: { row: 5, startCol: 6, endCol: 8, fps: 6, loop: false },
 };
 
 export const BOSS_COMBAT_TRACKS: Record<CombatAnimTrack, CombatTrackFrames> = {
-  idle: { row: 0, startCol: 0, endCol: 4, fps: 6, loop: true },
+  idle: { row: 0, startCol: 0, endCol: 0, fps: 1, loop: true },
   stepForward: { row: 1, startCol: 0, endCol: 4, fps: 10, loop: false },
   defend: { row: 0, startCol: 5, endCol: 8, fps: 8, loop: false },
   dodge: { row: 1, startCol: 5, endCol: 8, fps: 12, loop: false },
@@ -381,6 +474,126 @@ export const BOSS_COMBAT_TRACKS: Record<CombatAnimTrack, CombatTrackFrames> = {
   magicCast: { row: 3, startCol: 3, endCol: 8, fps: 12, loop: false },
   limitBreak: { row: 3, startCol: 5, endCol: 8, fps: 10, loop: false },
   hurt: { row: 4, startCol: 0, endCol: 4, fps: 10, loop: false },
-  critical: { row: 4, startCol: 5, endCol: 8, fps: 5, loop: true },
+  critical: { row: 0, startCol: 0, endCol: 0, fps: 1, loop: true },
   defeated: { row: 5, startCol: 6, endCol: 8, fps: 6, loop: false },
 };
+
+// ----------------------------------------------------------------------------
+// 7. RECORTES PIXEL-EXATOS DOS 5 COMBAT SHEETS (ZERO BLEED ENTRE LINHAS/COLUNAS)
+// ----------------------------------------------------------------------------
+export type CombatSheetKey = 'boss' | ProtagonistId;
+
+export const COMBAT_SHEET_BOUNDS: Record<CombatSheetKey, CombatSheetBounds> = {
+  boss: {
+    rowBounds: [
+      [11, 175],
+      [188, 372],
+      [382, 560],
+      [570, 741],
+      [749, 885],
+      [891, 1011],
+    ],
+    rowXSplits: [
+      [0, 140, 309, 480, 651, 821, 992, 1169, 1341, 1536],
+      [0, 141, 313, 488, 657, 836, 1015, 1174, 1354, 1536],
+      [0, 171, 355, 527, 678, 877, 1042, 1203, 1373, 1536],
+      [0, 164, 343, 526, 702, 883, 1052, 1209, 1372, 1536],
+      [0, 154, 313, 480, 664, 841, 1015, 1196, 1373, 1536],
+      [0, 155, 340, 508, 666, 831, 1010, 1198, 1367, 1536],
+    ],
+  },
+  'protag-f-a': {
+    rowBounds: [
+      [3, 179],
+      [191, 361],
+      [366, 549],
+      [550, 721],
+      [729, 896],
+      [897, 1014],
+    ],
+    rowXSplits: [
+      [0, 140, 310, 481, 652, 827, 1002, 1182, 1358, 1536],
+      [0, 139, 311, 482, 651, 831, 1009, 1185, 1349, 1536],
+      [0, 141, 309, 480, 653, 828, 1013, 1193, 1360, 1536],
+      [0, 143, 334, 501, 706, 836, 1022, 1207, 1376, 1536],
+      [0, 139, 329, 497, 661, 846, 1023, 1200, 1373, 1536],
+      [0, 155, 330, 513, 670, 842, 1013, 1205, 1365, 1536],
+    ],
+  },
+  'protag-f-b': {
+    rowBounds: [
+      [15, 177],
+      [193, 359],
+      [378, 542],
+      [555, 721],
+      [733, 899],
+      [900, 1011],
+    ],
+    rowXSplits: [
+      [0, 157, 319, 483, 652, 827, 999, 1184, 1352, 1536],
+      [0, 158, 331, 499, 658, 832, 1017, 1184, 1358, 1536],
+      [0, 171, 341, 514, 678, 844, 1022, 1203, 1363, 1536],
+      [0, 156, 339, 530, 710, 853, 1028, 1215, 1374, 1536],
+      [0, 152, 328, 505, 672, 841, 1016, 1205, 1374, 1536],
+      [0, 169, 360, 526, 685, 863, 1019, 1201, 1364, 1536],
+    ],
+  },
+  'protag-m-a': {
+    rowBounds: [
+      [10, 178],
+      [190, 369],
+      [378, 556],
+      [559, 733],
+      [734, 908],
+      [909, 1023],
+    ],
+    rowXSplits: [
+      [0, 139, 309, 480, 651, 821, 992, 1165, 1333, 1536],
+      [0, 139, 309, 480, 651, 821, 999, 1168, 1336, 1536],
+      [0, 154, 327, 488, 657, 839, 1021, 1185, 1351, 1536],
+      [0, 158, 343, 508, 715, 885, 1056, 1212, 1378, 1536],
+      [0, 139, 309, 480, 652, 829, 1016, 1200, 1366, 1536],
+      [0, 146, 325, 512, 665, 834, 1007, 1190, 1362, 1536],
+    ],
+  },
+  'protag-m-b': {
+    rowBounds: [
+      [7, 180],
+      [192, 371],
+      [379, 550],
+      [562, 728],
+      [741, 900],
+      [901, 1012],
+    ],
+    rowXSplits: [
+      [0, 143, 309, 480, 651, 821, 992, 1171, 1333, 1536],
+      [0, 139, 309, 480, 651, 822, 994, 1165, 1336, 1536],
+      [0, 151, 328, 497, 656, 830, 1009, 1187, 1362, 1536],
+      [0, 157, 349, 536, 694, 828, 1044, 1218, 1387, 1536],
+      [0, 139, 309, 483, 651, 824, 994, 1171, 1343, 1536],
+      [0, 152, 334, 520, 670, 834, 1013, 1199, 1366, 1536],
+    ],
+  },
+};
+
+export function resolveCombatFrameCrop(
+  sheetKey: CombatSheetKey,
+  row: number,
+  col: number,
+): CombatCropRect {
+  const bounds = COMBAT_SHEET_BOUNDS[sheetKey];
+  const safeRow = Math.max(0, Math.min(bounds.rowBounds.length - 1, Math.floor(row)));
+  const xSplits = bounds.rowXSplits[safeRow];
+  const safeCol = Math.max(0, Math.min(xSplits.length - 2, Math.floor(col)));
+  const [y0, y1] = bounds.rowBounds[safeRow];
+  const x0 = xSplits[safeCol];
+  const x1 = xSplits[safeCol + 1];
+  const [idleY0, idleY1] = bounds.rowBounds[0];
+  return {
+    sx: x0,
+    sy: y0,
+    sw: Math.max(1, x1 - x0),
+    sh: Math.max(1, y1 - y0 + 1),
+    refRowH: Math.max(1, idleY1 - idleY0 + 1),
+  };
+}

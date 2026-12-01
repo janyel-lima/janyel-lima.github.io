@@ -9,6 +9,7 @@ import { useSfx } from '../../composables/useSfx';
 import SecretFragmentPanel from './SecretFragmentPanel.vue';
 import SkillsSubsystem from './SkillsSubsystem.vue';
 import TetrisChallengeCard from './TetrisChallengeCard.vue';
+import RpgChallengeCard from './RpgChallengeCard.vue';
 import CertViewerModal from '../modals/CertViewerModal.vue';
 
 defineProps<{
@@ -352,5 +353,8 @@ onUnmounted(() => {
 
     <!-- TETRIS CHALLENGE -->
     <TetrisChallengeCard />
+
+    <!-- RPG INTERACTIVE INTERVIEW CHALLENGE -->
+    <RpgChallengeCard />
   </aside>
 </template>

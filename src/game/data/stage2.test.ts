@@ -188,28 +188,29 @@ test('24 legendary artifacts match all 8 NPCs and Smart-Match adapts + pairs dua
   assert.equal(adaptedResult.primary.affinity, 'ranged');
 });
 
-test('Dynamic shop filters conditional items by active NPCs and applies Kael 10% discount', () => {
-  const baseCount = SHOP_ITEMS.filter((i) => !i.requiredNpcId).length;
-  assert.equal(baseCount, 8);
+test('Dynamic shop filters conditional items by active NPCs, rotates per run seed, and applies Kael 10% discount', () => {
+  const fixedBaseCount = SHOP_ITEMS.filter((i) => !i.requiredNpcId && !i.rotatingPool).length;
+  assert.ok(SHOP_ITEMS.length >= 40, `Expected expanded shop catalog, got ${SHOP_ITEMS.length}`);
+  assert.ok(fixedBaseCount >= 10);
 
   const runWithKael: NpcId[] = ['kael', 'bia', 'cida'];
-  const kaelCatalog = getDynamicShopCatalog(runWithKael);
-  assert.equal(kaelCatalog.length, baseCount + 3);
+  const kaelCatalog = getDynamicShopCatalog(runWithKael, 101);
+  assert.ok(kaelCatalog.length >= fixedBaseCount + 3);
   assert.ok(kaelCatalog.some((i) => i.id === 'item-kael-cristal-mana'));
   assert.ok(kaelCatalog.some((i) => i.id === 'item-bia-tablet-inspiracao'));
   assert.ok(kaelCatalog.some((i) => i.id === 'item-cida-combo-cantina'));
   assert.ok(!kaelCatalog.some((i) => i.id === 'item-valdir-planilha-kpi'));
 
   const runWithoutKael: NpcId[] = ['valdir', 'helena', 'espectro'];
-  const vendingCatalog = getDynamicShopCatalog(runWithoutKael);
-  assert.equal(vendingCatalog.length, baseCount + 3);
+  const vendingCatalog = getDynamicShopCatalog(runWithoutKael, 101);
+  assert.ok(vendingCatalog.length >= fixedBaseCount + 3);
 
   const coffeeKael = kaelCatalog.find((i) => i.id === 'item-cafe-expresso')!;
   const coffeeVending = vendingCatalog.find((i) => i.id === 'item-cafe-expresso')!;
   assert.ok(coffeeKael.price < coffeeVending.price);
   assert.equal(coffeeKael.price, Math.round(coffeeVending.price * 0.9));
 
-  const stock = createInitialShopStock(runWithKael);
+  const stock = createInitialShopStock(runWithKael, 101);
   assert.equal(Object.keys(stock).length, kaelCatalog.length);
   for (const item of kaelCatalog) {
     assert.equal(stock[item.id], item.maxStock);

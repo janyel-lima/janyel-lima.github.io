@@ -2,6 +2,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useTheme } from './composables/useTheme';
 import { useSfx } from './composables/useSfx';
+import { useRpgModal } from './composables/useRpgModal';
 import ParticlesBackground from './components/layout/ParticlesBackground.vue';
 import AppHeader from './components/layout/AppHeader.vue';
 import AppFooter from './components/layout/AppFooter.vue';
@@ -10,9 +11,11 @@ import ProjectStreamSection from './components/sections/ProjectStreamSection.vue
 import ExperienceTimeline from './components/sections/ExperienceTimeline.vue';
 import EducationArchive from './components/sections/EducationArchive.vue';
 import DecryptOverlay from './components/modals/DecryptOverlay.vue';
+import RpgPortfolioGame from './components/rpg/RpgPortfolioGame.vue';
 
 const { initTheme } = useTheme();
 const sfx = useSfx();
+const { isRpgModalOpen, openRpgModal, closeRpgModal } = useRpgModal();
 
 const locked = ref(false);
 const decrypting = ref(false);
@@ -20,6 +23,10 @@ const progress = ref(0);
 const showFragment = ref(false);
 const unlocked = ref(false);
 let rafId: number | null = null;
+
+function handleCloseRpg() {
+  closeRpgModal();
+}
 
 function startDecrypt() {
   if (unlocked.value) {
@@ -77,6 +84,16 @@ function onSearchNavigate(e: Event) {
 onMounted(() => {
   initTheme();
   unlocked.value = localStorage.getItem('fragment-unlocked') === '1';
+  document.body.dataset.state = 'portfolio';
+
+  const params = new URLSearchParams(window.location.search);
+  if (
+    params.get('mode') === 'rpg' ||
+    params.get('autostart') === '1' ||
+    params.get('battle') === '1'
+  ) {
+    openRpgModal();
+  }
   window.addEventListener('portfolio-search-navigate', onSearchNavigate);
 });
 
@@ -88,9 +105,9 @@ onUnmounted(() => {
 
 <template>
   <!-- FX LAYER — Particles.js Background -->
-  <ParticlesBackground :locked="locked" />
+  <ParticlesBackground :locked="locked || isRpgModalOpen" />
 
-  <!-- APP SHELL -->
+  <!-- APP SHELL (PORTFÓLIO PRINCIPAL — PRESERVA REINO E SCROLL AO ABRIR/FECHAR RPG) -->
   <div id="app" class="relative z-10">
     <div id="top" aria-hidden="true"></div>
 
@@ -122,5 +139,17 @@ onUnmounted(() => {
 
     <!-- DECRYPT OVERLAY -->
     <DecryptOverlay :locked="locked" :progress="progress" />
+  </div>
+
+  <!-- FULLSCREEN RPG OVERLAY (ABRE SOBRE O PORTFÓLIO SEM RELOAD E SEM PERDER O REINO) -->
+  <div
+    v-if="isRpgModalOpen"
+    class="fixed inset-0 z-[10000] overflow-y-auto bg-[#0a0b14]"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Desafio ao Recrutador — RPG Interativo"
+    data-testid="rpg-fullscreen-overlay"
+  >
+    <RpgPortfolioGame @open-express-cv="handleCloseRpg" />
   </div>
 </template>

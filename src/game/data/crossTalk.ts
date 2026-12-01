@@ -486,3 +486,158 @@ export function getRunCrossTalks(activeNpcIds: [NpcId, NpcId, NpcId]): CrossTalk
     (entry): entry is CrossTalkEntry => entry !== null,
   );
 }
+
+// ----------------------------------------------------------------------------
+// 2. CONVERSAS UNIVERSAIS: TODO NPC PODE FALAR SOBRE JANYEL, ORION CORP E TODOS OS COLEGAS
+// ----------------------------------------------------------------------------
+export const NPC_ABOUT_JANYEL: Record<NpcId, string[]> = {
+  kael: [
+    'O Janyel? {playerName}, ele literalmente otimizou o cache da minha loja em 15 minutos usando Redis e ainda pediu café sem açúcar.',
+    'Em combate ele mistura lâmina física com magias do Vazio. Se você ficar só na defesa, ele ativa Quebra-Guarda na hora!',
+  ],
+  henrique: [
+    'Trabalhei lado a lado com o Janyel nos projetos mais pesados da casa — sistemas de mineração e gestão pública sem margem para erro.',
+    'O segredo dele é disciplina: ele lê o estilo do entrevistador. Se você insistir sempre no mesmo padrão, ele contra-ataca.',
+  ],
+  valdir: [
+    'Janyel Lima é raro no mercado, {playerName}. Une engenharia Fullstack (Vue 3, TypeScript, Java Spring Boot) com certificação Green Belt Lean Six Sigma.',
+    'Ele respeita recrutadores que chegam com dados concretos e artefatos completos. Improviso não funciona naquela sala.',
+  ],
+  khajiit: [
+    "J'Zargo-Tech já testou a velocidade de reação do Janyel. O mago Fullstack enxerga gargalos antes mesmo dos logs aparecerem.",
+    'Leve golpes múltiplos e equipamentos rápidos, {playerName}. Quando o Docker Shield dele subir, habilidades perfurantes brilham.',
+  ],
+  helena: [
+    'Como Tech Lead, posso garantir: Janyel eleva a barra da squad inteira. Ele resolve bloqueios de front, back e arquitetura sem drama.',
+    'Na entrevista final, fique de olho quando o HP dele cair abaixo de 45% — ele entra em Modo Arquitetura Crítica e acelera o ritmo!',
+  ],
+  bia: [
+    'A parte mais legal do Janyel é que ele se importa de verdade com experiência de usuário! Não é aquele dev que entrega tela cinza sem alma.',
+    'Quando ele sorri genuinamente numa entrevista, você sabe que acertou o ponto. Construa bem sua classe e surpreenda ele, {playerName}!',
+  ],
+  espectro: [
+    'Em 2019 eu achei que dominaria a conversa com perguntas decoradas... Janyel inverteu a entrevista em três turnos e nunca mais saí deste andar.',
+    'Ouça meu aviso, {playerName}: não subestime a Pressão da Entrevista dele. Guarde um Soro ou Pausa pro Café para o momento certo.',
+  ],
+  cida: [
+    'O Janyel é um menino muito educado, {playerName}! Sempre traz a xícara de volta pra cantina e ainda consertou o painel digital da minha cafeteira.',
+    'Mas lá na sala de entrevista ele leva o trabalho muito a sério. Vá alimentado, com boa defesa e coração tranquilo!',
+  ],
+};
+
+export const NPC_ABOUT_OFFICE: Record<NpcId, string[]> = {
+  kael: [
+    'Dica de mercador, {playerName}: meu catálogo rotaciona a cada nova run! Sempre confira as abas da loja — e se pegar uma Maldição por aí, eu vendo o Amuleto de Hotfix.',
+    'Os pontos "???" encostados nos móveis da Orion Corp podem esconder docs raros, equipamentos ou Bênçãos poderosas... mas falhar no dado pode atrair uma Maldição!',
+  ],
+  henrique: [
+    'Se notar um ponto "???" perto das estantes ou das ilhas de computadores, avalie qual dos seus 3 atributos (ATK, MAG ou SPD) está mais alto antes de testar a sorte.',
+    'E lembre-se: cada questline tem 3 etapas. Acertar 2 de 3 já forja um MVP bem forte, mas 3 de 3 entrega a relíquia Lendária completa!',
+  ],
+  valdir: [
+    'A Orion Corp arquiva documentos estratégicos em gavetas e credenzas — marcados como "???" até alguém auditá-los com competência.',
+    'Quem se prepara bem acumula Bênçãos, equipamentos de 6 slots e chega na Sala do Boss com vantagem clara no balanço de forças.',
+  ],
+  khajiit: [
+    "J'Zargo-Tech escondeu e encontrou muitas maravilhas nos móveis deste escritório. Todo ponto \"???\" testa sua força, magia ou agilidade!",
+    'Se a sorte falhar e uma Maldição grudar no seu crachá, não entre em pânico — visite a loja e compre um purificador antes de subir.',
+  ],
+  helena: [
+    'Cada missão aqui funciona como uma sprint em 3 entregas: Protótipo (1/3), MVP (2/3) e Release Lendária (3/3). Planeje seus testes com calma!',
+    'Ah, e converse bastante com todos nós — ouvir o que cada colega fala sobre o resto do time ajuda a entender todas as engrenagens da Orion Corp.',
+  ],
+  bia: [
+    'Eu adoro os segredos escondidos atrás da TV do lounge e nos sofás! Nunca dá pra saber o que tem num ponto "???" até investigar.',
+    'Pode ser um documento cheio de dicas de combate, um equipamento estiloso, um boost de status ou uma Bênção incrível!',
+  ],
+  espectro: [
+    'O andar muda sutilmente a cada ciclo... os itens da loja mudam, os segredos "???" mudam de lugar, e as Bênçãos e Maldições alternam entre os móveis.',
+    'Se uma Maldição espectral drenar seu MP ou DEF, purifique-a na loja antes de encarar a mesa do candidato.',
+  ],
+  cida: [
+    'Sempre tem alguém esquecendo caderno, crachá ou equipamento bom perto da geladeira da copa e das mesas, {playerName}.',
+    'Investigue os pontinhos "???" com jeitinho! E se algum susto ou Maldição te atrapalhar, passa na loja pra pegar um remedinho.',
+  ],
+};
+
+/**
+ * Comentários rápidos que outro NPC ativo faz (cameo) quando o jogador conclui
+ * uma sub-etapa de questline no escritório!
+ */
+export const NPC_QUEST_CAMEOS: Record<NpcId, { onSuccess: string; onFail: string }> = {
+  kael: {
+    onSuccess: 'Kael manda no chat interno: "Boa, {playerName}! Essa etapa saiu lisinha — segue firme que a relíquia tá quase no grau!"',
+    onFail: 'Kael manda no chat interno: "Opa, deu uma oscilada aí, {playerName}! Relaxa, ainda tem etapa pra garantir pelo menos um MVP!"',
+  },
+  henrique: {
+    onSuccess: 'Henrique comenta do corredor: "Execução limpa, {playerName}. Esse nível de critério vai fazer diferença lá em cima."',
+    onFail: 'Henrique comenta do corredor: "Tropeço faz parte de deploy real, {playerName}. Ajusta a rota na próxima etapa."',
+  },
+  valdir: {
+    onSuccess: 'Sr. Valdir anota no tablet: "Marco entregue dentro do prazo, {playerName}. Excelente consistência operacional."',
+    onFail: 'Sr. Valdir franze a testa: "Desvio registrado na etapa, {playerName}. Compense nas próximas entregas para salvar o indicador."',
+  },
+  khajiit: {
+    onSuccess: 'J\'Zargo-Tech sussurra das sombras: "Garras precisas, {playerName}! O brilho dessa conquista já chega até o Open Space."',
+    onFail: 'J\'Zargo-Tech balança a cauda: "A sorte piscou desta vez, mas um bom caçador sempre acerta o próximo disparo!"',
+  },
+  helena: {
+    onSuccess: 'Helena vibra no canal da squad: "Mandou muito bem nessa entrega, {playerName}! Ritmo de sprint impecável!"',
+    onFail: 'Helena envia um alerta gentil: "Sem pânico com esse bloqueio, {playerName} — foco total na próxima etapa da quest!"',
+  },
+  bia: {
+    onSuccess: 'Bia reage com estrelinhas: "Amei a execução, {playerName}! Já estou até vendo o artefato completo saindo do forno!"',
+    onFail: 'Bia manda um emoji encorajador: "Acontece até nos melhores protótipos! Respira fundo e arrasa na próxima etapa!"',
+  },
+  espectro: {
+    onSuccess: 'Um sussurro do Espectro ecoa: "Você já superou onde eu falhei em 2019, {playerName}... continue avançando."',
+    onFail: 'Um arrepio do Espectro passa pelo ar: "Cuidado com as falhas acumuladas, {playerName}... o candidato sente cada hesitação."',
+  },
+  cida: {
+    onSuccess: 'Dona Cida sorri de longe: "Isso mesmo, {playerName}! Trabalho bem feito dá até gosto de ver — separa um cafezinho pra comemorar!"',
+    onFail: 'Dona Cida acena com carinho: "Não desanima não, meu bem! Toma fôlego que na próxima etapa você acerta em cheio!"',
+  },
+};
+
+/**
+ * Permite que qualquer NPC comente sobre QUALQUER um dos outros 7 colegas,
+ * estejam eles presentes nesta run ou não ("todos podem falar de tudo e todas").
+ */
+export function getNpcPerspectiveOnColleague(
+  speakerId: NpcId,
+  targetId: NpcId,
+  isTargetPresentInRun: boolean,
+): { topic: string; lines: Array<{ speaker: NpcId; text: string }> } | null {
+  if (speakerId === targetId) return null;
+  const entry = getCrossTalk(speakerId, targetId);
+  if (!entry) return null;
+
+  if (isTargetPresentInRun) {
+    return {
+      topic: entry.topic,
+      lines: entry.lines,
+    };
+  }
+
+  // Quando o outro colega não está no andar nesta run, o NPC atual fala sozinho sobre ele
+  const speakerLine = entry.lines.find((l) => l.speaker === speakerId) ?? entry.lines[0];
+  const otherLine = entry.lines.find((l) => l.speaker !== speakerId);
+  return {
+    topic: `${entry.topic} (Colega em Home Office hoje)`,
+    lines: [
+      {
+        speaker: speakerId,
+        text: speakerLine.text,
+      },
+      ...(otherLine
+        ? [
+            {
+              speaker: speakerId,
+              text: `Hoje o pessoal está em escala rotativa, mas da última vez o comentário foi: "${otherLine.text}"`,
+            },
+          ]
+        : []),
+    ],
+  };
+}
+

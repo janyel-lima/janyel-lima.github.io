@@ -528,3 +528,293 @@ export function smartMatchArtifactReward(
     reason,
   };
 }
+
+// ----------------------------------------------------------------------------
+// 3. POOL EXPANDIDO DE EQUIPAMENTOS DE EXPLORAÇÃO (20 ITENS EM TODOS OS 6 SLOTS)
+// ----------------------------------------------------------------------------
+export const EXPLORATION_LOOT_POOL: Artifact[] = [
+  // --- MÃO 1 (mainHand) ---
+  {
+    id: 'loot-teclado-mecanico-rgb',
+    name: 'Teclado Mecânico Switch Violeta',
+    npcId: 'kael',
+    slot: 'mainHand',
+    affinity: 'melee',
+    rarity: 'magic',
+    weaponStyle: 'one-handed',
+    statBonuses: { atk: 12, spd: 4, crit: 5 },
+    lore: 'Esquecido em uma gaveta da Orion Corp — cada tecla dispara golpes precisos.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-caneta-estilografica-runica',
+    name: 'Caneta Tinteiro de Fluxo Arcano',
+    npcId: 'kael',
+    slot: 'mainHand',
+    affinity: 'magic',
+    rarity: 'magic',
+    weaponStyle: 'one-handed',
+    statBonuses: { mag: 14, maxMp: 20, crit: 4 },
+    lore: 'Tinta encantada capaz de redigir cláusulas técnicas que ampliam o poder arcano.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-apontador-laser-sniper',
+    name: 'Apresentador Laser de Precisão',
+    npcId: 'khajiit',
+    slot: 'mainHand',
+    affinity: 'ranged',
+    rarity: 'magic',
+    weaponStyle: 'bow',
+    statBonuses: { atk: 11, crit: 10, spd: 5 },
+    lore: 'Usado em reuniões executivas para mirar exatamente nas falhas do slide adversário.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-regua-titanio-duas-maos',
+    name: 'Régua de Arquitetura em Titânio',
+    npcId: 'henrique',
+    slot: 'mainHand',
+    affinity: 'melee',
+    rarity: 'magic',
+    weaponStyle: 'two-handed',
+    statBonuses: { atk: 18, maxHp: 22, def: 4 },
+    lore: 'Pesada e inflexível — recompensa quem combate no estilo Duas Mãos.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-cetro-router-5ghz',
+    name: 'Bastão Roteador Dual-Band',
+    npcId: 'espectro',
+    slot: 'mainHand',
+    affinity: 'magic',
+    rarity: 'magic',
+    weaponStyle: 'one-handed',
+    statBonuses: { mag: 15, spd: 5, maxMp: 18 },
+    lore: 'Canaliza feitiços sem perda de pacote mesmo em salas blindadas.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-besta-postit-tatico',
+    name: 'Lançador de Post-its Balístico',
+    npcId: 'bia',
+    slot: 'mainHand',
+    affinity: 'ranged',
+    rarity: 'magic',
+    weaponStyle: 'bow',
+    statBonuses: { atk: 13, mag: 7, crit: 8 },
+    lore: 'Dispara lembretes afiados a distância com acurácia de designer sênior.',
+    difficultyWeight: 0,
+  },
+
+  // --- MÃO 2 (offHand) ---
+  {
+    id: 'loot-caderno-postit-tatico',
+    name: 'Fichário Kanban Blindado',
+    npcId: 'helena',
+    slot: 'offHand',
+    affinity: 'hybrid',
+    rarity: 'common',
+    weaponStyle: 'focus',
+    statBonuses: { def: 8, maxHp: 22, spd: 3 },
+    lore: 'Capa dura reforçada com notas de retrospectiva que absorvem impacto técnico.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-adaga-estilete-sprint',
+    name: 'Estilete de Corte de Escopo',
+    npcId: 'valdir',
+    slot: 'offHand',
+    affinity: 'melee',
+    rarity: 'magic',
+    weaponStyle: 'one-handed',
+    statBonuses: { atk: 11, crit: 7, spd: 4 },
+    lore: 'Lâmina secundária leve para quem domina Empunhadura Dupla em negociações.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-caneca-termica-orion',
+    name: 'Caneca Térmica da Diretoria',
+    npcId: 'cida',
+    slot: 'offHand',
+    affinity: 'magic',
+    rarity: 'magic',
+    weaponStyle: 'focus',
+    statBonuses: { mag: 10, maxMp: 26, def: 4 },
+    lore: 'Conserva o foco quente mesmo nas entrevistas mais longas da tarde.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-tablet-auditoria-v2',
+    name: 'Tablet de Métricas Holográficas',
+    npcId: 'valdir',
+    slot: 'offHand',
+    affinity: 'hybrid',
+    rarity: 'magic',
+    weaponStyle: 'focus',
+    statBonuses: { def: 9, mag: 8, crit: 6 },
+    lore: 'Exibe gráficos em tempo real que antecipam os argumentos do oponente.',
+    difficultyWeight: 0,
+  },
+
+  // --- ARMADURA (armor) ---
+  {
+    id: 'loot-blazer-antistatico',
+    name: 'Blazer Antiestático de Auditoria',
+    npcId: 'valdir',
+    slot: 'armor',
+    affinity: 'hybrid',
+    rarity: 'magic',
+    statBonuses: { def: 12, maxHp: 32, eva: 4 },
+    lore: 'Tecido inteligente que repele pressão de última hora e estática de racks.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-moletom-hackathon',
+    name: 'Moletom Edição Hackathon',
+    npcId: 'bia',
+    slot: 'armor',
+    affinity: 'magic',
+    rarity: 'common',
+    statBonuses: { def: 7, maxMp: 28, mag: 6 },
+    lore: 'Confortável e impregnado de inspiração criativa de madrugadas de código.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-colete-devops-kevlar',
+    name: 'Colete DevOps de Alta Disponibilidade',
+    npcId: 'helena',
+    slot: 'armor',
+    affinity: 'melee',
+    rarity: 'magic',
+    statBonuses: { maxHp: 46, def: 11, atk: 5 },
+    lore: 'Projetado para aguentar incidentes críticos com 99,99% de uptime.',
+    difficultyWeight: 0,
+  },
+
+  // --- ACESSÓRIO (accessory) ---
+  {
+    id: 'loot-cracha-visitante-vip',
+    name: 'Crachá Magnético Nível Sênior',
+    npcId: 'henrique',
+    slot: 'accessory',
+    affinity: 'hybrid',
+    rarity: 'magic',
+    statBonuses: { atk: 5, mag: 5, crit: 6, spd: 4 },
+    lore: 'Abre atalhos mentais e impõe respeito instantâneo em bancas avaliadoras.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-headset-cancelamento',
+    name: 'Headset de Cancelamento Arcano',
+    npcId: 'espectro',
+    slot: 'accessory',
+    affinity: 'magic',
+    rarity: 'magic',
+    statBonuses: { mag: 9, def: 5, maxMp: 20 },
+    lore: 'Filtra distrações do open space e ecoa perguntas certas no momento exato.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-relogio-pomodoro-runico',
+    name: 'Relógio Pomodoro Rúnico',
+    npcId: 'helena',
+    slot: 'accessory',
+    affinity: 'ranged',
+    rarity: 'magic',
+    statBonuses: { spd: 7, crit: 8, eva: 5 },
+    lore: 'Marca ciclos perfeitos de 25 minutos, mantendo seu ritmo implacável.',
+    difficultyWeight: 0,
+  },
+
+  // --- LUVAS (gloves) ---
+  {
+    id: 'loot-luvas-ergonomicas',
+    name: 'Luvas Ergonômicas de Digitação',
+    npcId: 'henrique',
+    slot: 'gloves',
+    affinity: 'melee',
+    rarity: 'common',
+    statBonuses: { atk: 7, crit: 6, spd: 3 },
+    lore: 'Aumentam a cadência de ações sem sacrificar a firmeza do aperto de mão.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-luvas-mesa-digitalizadora',
+    name: 'Luvas de Mesa Digitalizadora Neon',
+    npcId: 'bia',
+    slot: 'gloves',
+    affinity: 'magic',
+    rarity: 'magic',
+    statBonuses: { mag: 10, crit: 7, maxMp: 14 },
+    lore: 'Reduzem atrito em gestos arcanos e traços vetoriais de alta precisão.',
+    difficultyWeight: 0,
+  },
+
+  // --- BOTAS (boots) ---
+  {
+    id: 'loot-tenis-corredor-agil',
+    name: 'Tênis de Sprint no Corredor',
+    npcId: 'khajiit',
+    slot: 'boots',
+    affinity: 'ranged',
+    rarity: 'magic',
+    statBonuses: { spd: 9, eva: 8, maxHp: 14 },
+    lore: 'Solado silencioso perfeito para cruzar o escritório e esquivar de pegadinhas.',
+    difficultyWeight: 0,
+  },
+  {
+    id: 'loot-mocassim-diretoria',
+    name: 'Mocassim Executivo Amortecido',
+    npcId: 'cida',
+    slot: 'boots',
+    affinity: 'hybrid',
+    rarity: 'magic',
+    statBonuses: { def: 7, spd: 7, maxHp: 22, eva: 5 },
+    lore: 'Conforto aprovado por Dona Cida para encarar bancas sem perder a base.',
+    difficultyWeight: 0,
+  },
+];
+
+export function rollRandomExplorationLoot(
+  alreadyOwnedIds: string[] = [],
+  rng: () => number = Math.random,
+): Artifact {
+  const ownedSet = new Set(alreadyOwnedIds);
+  const candidates = EXPLORATION_LOOT_POOL.filter((item) => !ownedSet.has(item.id));
+  const pool = candidates.length > 0 ? candidates : EXPLORATION_LOOT_POOL;
+  const idx = Math.min(pool.length - 1, Math.floor(rng() * pool.length));
+  const picked = pool[idx];
+  return {
+    ...picked,
+    statBonuses: { ...picked.statBonuses },
+  };
+}
+
+/**
+ * Gera a versão MVP (2/3 sub-objetivos concluídos) de um Artefato Lendário:
+ * - 80% dos bônus de status (mínimo 2)
+ * - Mantém a passiva exclusiva (passiveTag)
+ * - Peso 0.8 na escala do Boss
+ */
+export function createMvpArtifact(base: Artifact): Artifact {
+  const scaledBonuses: Partial<Record<keyof Artifact['statBonuses'], number>> = {};
+  for (const [key, val] of Object.entries(base.statBonuses)) {
+    if (typeof val === 'number') {
+      scaledBonuses[key as keyof Artifact['statBonuses']] = Math.max(2, Math.round(val * 0.8));
+    }
+  }
+  return {
+    ...base,
+    id: `${base.id}-mvp`,
+    name: `${base.name} (MVP)`,
+    rarity: 'mvp',
+    isMvp: true,
+    isPrototype: false,
+    difficultyWeight: 0.8,
+    statBonuses: scaledBonuses,
+    lore: `[Versão MVP — 2/3 etapas concluídas] ${base.lore}`,
+  };
+}
+
+

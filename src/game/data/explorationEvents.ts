@@ -39,7 +39,7 @@ export const EXPLORATION_DOCS: ExplorationDocEntry[] = [
   {
     id: 'doc-skills-synergy',
     title: 'Mural de Sinergias & Skills Únicas',
-    body: 'Empunhadura Dupla (Sr. Valdir) libera uma 2ª arma na Mão 2; Duas Mãos (Henrique) dá +25% ATK com a Mão 2 vazia; Dual Cast (Kael) cria ecos mágicos; e Pausa pro Café (Dona Cida) limpa debuffs de Burnout.',
+    body: 'Empunhadura Dupla (Norberto Rosa) libera uma 2ª arma na Mão 2; Duas Mãos (Eirik Leemer) dá +25% ATK com a Mão 2 vazia; Dual Cast (Kael) cria ecos mágicos; e Pausa pro Café (Dona Cida) limpa debuffs de Burnout.',
     affinity: 'magic',
     goldBonus: 25,
     statBonus: { mag: 2 },
@@ -111,7 +111,7 @@ export const EXPLORATION_DOCS: ExplorationDocEntry[] = [
   {
     id: 'doc-dual-wield-handbook',
     title: 'Manual Tático de Mão Secundária',
-    body: 'Mão 2 aceita focos arcanos, escudos ou uma 2ª arma caso possua Empunhadura Dupla. Já quem possui Duas Mãos (Henrique) ganha bônus explosivo deixando a Mão 2 livre com montantes ou espadas pesadas.',
+    body: 'Mão 2 aceita focos arcanos, escudos ou uma 2ª arma caso possua Empunhadura Dupla. Já quem possui Duas Mãos (Eirik Leemer) ganha bônus explosivo deixando a Mão 2 livre com montantes ou espadas pesadas.',
     affinity: 'melee',
     goldBonus: 25,
     statBonus: { def: 3 },

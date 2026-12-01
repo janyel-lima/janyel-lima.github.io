@@ -538,16 +538,18 @@ function renderScene(now: number) {
   type RenderActor = { y: number; draw: () => void };
   const actors: RenderActor[] = [];
 
-  // 5a) Boss aguardando na Sala do Final Boss
-  const bossDeskY = MAP_CONFIG.bossPosition.y * viewport.mapH;
-  actors.push({
-    y: bossDeskY,
-    draw: () => {
-      const bx = MAP_CONFIG.bossPosition.x * viewport.mapW;
-      const by = bossDeskY;
-      drawBossOverworldSprite(ctx, bx, by, 'down', 0, 1, 'Janyel Lima');
-    },
-  });
+  // 5a) Boss aguardando na Sala do Final Boss (some da sala enquanto estiver teleportado)
+  if (!game.bossTeleport.active) {
+    const bossDeskY = MAP_CONFIG.bossPosition.y * viewport.mapH;
+    actors.push({
+      y: bossDeskY,
+      draw: () => {
+        const bx = MAP_CONFIG.bossPosition.x * viewport.mapW;
+        const by = bossDeskY;
+        drawBossOverworldSprite(ctx, bx, by, 'down', 0, 1, 'Janyel Lima');
+      },
+    });
+  }
 
   // 5b) Os 3 NPCs ativos desta run (estáticos em seu spawn — grid 5x7)
   const npcImg = getCachedImage(NPC_STATIC_SHEET.src);

@@ -1,7 +1,8 @@
 // ============================================================================
 // LOJA DINÂMICA & ROTATIVA DA ORION CORP (KAEL OU VENDING MACHINE ARCANA)
-// Catálogo expandido (42 itens) separado por categorias + rotação a cada run!
-// Economia coerente em Créditos Corporativos (45 G – 440 G).
+// Catálogo expandido (58 itens) separado por categorias + 17 slots rotativos
+// aleatórios por run (3 Consumíveis + 3 Táticos + 4 Armas + 4 Armaduras/Acess. + 3 Relíquias)!
+// Economia coerente em Créditos Corporativos (45 G – 420 G).
 // ============================================================================
 
 import type { NpcId, ShopCategoryTab, ShopItem } from '../types';
@@ -19,6 +20,14 @@ export const SHOP_CATEGORY_TABS: ShopCategoryMeta[] = [
   { id: 'armor_accessories', label: 'Armaduras & Acess.' },
   { id: 'relics', label: 'Relíquias & Exclusivos' },
 ];
+
+export const SHOP_ROTATING_SLOT_COUNTS: Record<ShopCategoryTab, number> = {
+  consumables: 3,
+  buffs: 3,
+  weapons: 4,
+  armor_accessories: 4,
+  relics: 3,
+};
 
 export const SHOP_ITEMS: ShopItem[] = [
   // ==========================================================================
@@ -85,7 +94,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     effect: { healHp: 230, healMp: 95, cureDebuffs: true },
   },
 
-  // --- CONSUMÍVEIS ROTATIVOS (SORTEADOS A CADA NOVA RUN) ---
+  // --- CONSUMÍVEIS ROTATIVOS (6 NO POOL -> 3 SORTEADOS POR RUN) ---
   {
     id: 'item-cha-camomila-runico',
     name: 'Chá de Camomila Rúnico',
@@ -130,9 +139,31 @@ export const SHOP_ITEMS: ShopItem[] = [
     description: '[Rotação da Run] Restaura 260 HP, 120 MP, limpa debuffs e purifica 1 Maldição.',
     effect: { healHp: 260, healMp: 120, cureDebuffs: true, purifyCurse: true },
   },
+  {
+    id: 'item-matcha-compilado-rot',
+    name: 'Matcha de Foco Compilado',
+    category: 'consumable',
+    shopTab: 'consumables',
+    rotatingPool: true,
+    price: 90,
+    maxStock: 3,
+    description: '[Rotação da Run] Restaura 135 HP e 45 MP com energia serena para turnos decisivos.',
+    effect: { healHp: 135, healMp: 45 },
+  },
+  {
+    id: 'item-smoothie-deploy-rot',
+    name: 'Smoothie Pós-Deploy',
+    category: 'consumable',
+    shopTab: 'consumables',
+    rotatingPool: true,
+    price: 175,
+    maxStock: 2,
+    description: '[Rotação da Run] Restaura 210 HP, limpa debuffs e eleva DEF em +15% por 2 turnos.',
+    effect: { healHp: 210, cureDebuffs: true, tempDefPct: 15, durationTurns: 2 },
+  },
 
   // ==========================================================================
-  // 2. ITENS TÁTICOS & BUFFS (FIXOS + ROTATIVOS)
+  // 2. ITENS TÁTICOS & BUFFS (FIXOS + 6 NO POOL ROTATIVO -> 3 POR RUN)
   // ==========================================================================
   {
     id: 'item-tonico-pressao',
@@ -187,9 +218,42 @@ export const SHOP_ITEMS: ShopItem[] = [
     description: '[Rotação da Run] +35% MAG por 3 turnos e recupera 45 MP imediatamente.',
     effect: { tempMagPct: 35, healMp: 45, durationTurns: 3 },
   },
+  {
+    id: 'item-manual-benchmark-rot',
+    name: 'Relatório de Benchmark Agressivo',
+    category: 'buff',
+    shopTab: 'buffs',
+    rotatingPool: true,
+    price: 140,
+    maxStock: 2,
+    description: '[Rotação da Run] Eleva ATK em +35% por 3 turnos e gera +15% de Pressão.',
+    effect: { tempAtkPct: 35, limitGain: 15, durationTurns: 3 },
+  },
+  {
+    id: 'item-lente-alinhamento-rot',
+    name: 'Lente de Alinhamento Tático',
+    category: 'buff',
+    shopTab: 'buffs',
+    rotatingPool: true,
+    price: 155,
+    maxStock: 2,
+    description: '[Rotação da Run] Concede +25% ATK, +25% DEF por 3 turnos e +20% de Pressão.',
+    effect: { tempAtkPct: 25, tempDefPct: 25, limitGain: 20, durationTurns: 3 },
+  },
+  {
+    id: 'item-cronometro-sprint-rot',
+    name: 'Cronômetro de Sprint Turbo',
+    category: 'buff',
+    shopTab: 'buffs',
+    rotatingPool: true,
+    price: 130,
+    maxStock: 3,
+    description: '[Rotação da Run] +30% MAG e +20% DEF por 2 turnos, restaurando 35 MP na hora.',
+    effect: { tempMagPct: 30, tempDefPct: 20, healMp: 35, durationTurns: 2 },
+  },
 
   // ==========================================================================
-  // 3. ARMAS (MÃO 1 & MÃO 2 — FIXAS + ROTATIVAS POR RUN)
+  // 3. ARMAS (FIXAS + 8 NO POOL ROTATIVO -> 4 SORTEADAS POR RUN)
   // ==========================================================================
   {
     id: 'item-caneta-tatica-comum',
@@ -300,9 +364,51 @@ export const SHOP_ITEMS: ShopItem[] = [
     description: '[Rotação · Mão 1 · 1 Mão] +16 ATK, +12 MAG, +6 SPD, +8% CRIT — ideal para Spellblade.',
     effect: {},
   },
+  {
+    id: 'item-alabarda-cicd-rot',
+    name: 'Alabarda de Pipeline CI/CD',
+    category: 'gear',
+    shopTab: 'weapons',
+    rotatingPool: true,
+    price: 395,
+    maxStock: 1,
+    gearSlot: 'mainHand',
+    gearWeaponStyle: 'two-handed',
+    gearBonuses: { atk: 25, maxHp: 25, crit: 9 },
+    description: '[Rotação · Mão 1 · 2 Mãos] +25 ATK, +25 HP, +9% CRIT — impacto físico massivo em Duas Mãos.',
+    effect: {},
+  },
+  {
+    id: 'item-besta-graphql-rot',
+    name: 'Besta Tática GraphQL',
+    category: 'gear',
+    shopTab: 'weapons',
+    rotatingPool: true,
+    price: 360,
+    maxStock: 1,
+    gearSlot: 'mainHand',
+    gearWeaponStyle: 'bow',
+    gearBonuses: { atk: 15, mag: 12, crit: 12, spd: 6 },
+    description: '[Rotação · Mão 1 · Arco] +15 ATK, +12 MAG, +12% CRIT, +6 SPD — híbrido preciso à distância.',
+    effect: {},
+  },
+  {
+    id: 'item-escudo-docker-rot',
+    name: 'Escudo Contêiner de Titânio',
+    category: 'gear',
+    shopTab: 'weapons',
+    rotatingPool: true,
+    price: 330,
+    maxStock: 1,
+    gearSlot: 'offHand',
+    gearWeaponStyle: 'focus',
+    gearBonuses: { def: 16, maxHp: 45, mag: 8 },
+    description: '[Rotação · Mão 2 · Escudo/Foco] +16 DEF, +45 HP, +8 MAG — defesa sólida contra o Boss.',
+    effect: {},
+  },
 
   // ==========================================================================
-  // 4. ARMADURAS, LUVAS, BOTAS & ACESSÓRIOS (FIXOS + ROTATIVOS)
+  // 4. ARMADURAS, LUVAS, BOTAS & ACESSÓRIOS (FIXOS + 8 NO POOL -> 4 POR RUN)
   // ==========================================================================
   {
     id: 'item-blazer-reforcado',
@@ -428,9 +534,61 @@ export const SHOP_ITEMS: ShopItem[] = [
     description: '[Rotação · Luvas Mágicas] +9 SPD, +11% CRIT, +10 ATK.',
     effect: {},
   },
+  {
+    id: 'item-botas-async-rot',
+    name: 'Botas de Execução Assíncrona',
+    category: 'gear',
+    shopTab: 'armor_accessories',
+    rotatingPool: true,
+    price: 335,
+    maxStock: 1,
+    gearSlot: 'boots',
+    gearBonuses: { spd: 15, eva: 13, atk: 6 },
+    description: '[Rotação · Botas Mágicas] +15 SPD, +13% EVA, +6 ATK — mobilidade extrema.',
+    effect: {},
+  },
+  {
+    id: 'item-colar-senioridade-rot',
+    name: 'Colar de Senioridade Arcana',
+    category: 'gear',
+    shopTab: 'armor_accessories',
+    rotatingPool: true,
+    price: 385,
+    maxStock: 1,
+    gearSlot: 'accessory',
+    gearBonuses: { mag: 14, maxMp: 35, crit: 10, def: 6 },
+    description: '[Rotação · Acessório Mágico] +14 MAG, +35 MP, +10% CRIT, +6 DEF.',
+    effect: {},
+  },
+  {
+    id: 'item-manoplas-refactor-rot',
+    name: 'Manoplas de Refatoração Bruta',
+    category: 'gear',
+    shopTab: 'armor_accessories',
+    rotatingPool: true,
+    price: 350,
+    maxStock: 1,
+    gearSlot: 'gloves',
+    gearBonuses: { atk: 15, def: 8, crit: 9 },
+    description: '[Rotação · Luvas Pesadas] +15 ATK, +8 DEF, +9% CRIT para linha de frente.',
+    effect: {},
+  },
+  {
+    id: 'item-colete-cloud-rot',
+    name: 'Colete Blindado Multi-Cloud',
+    category: 'gear',
+    shopTab: 'armor_accessories',
+    rotatingPool: true,
+    price: 400,
+    maxStock: 1,
+    gearSlot: 'armor',
+    gearBonuses: { maxHp: 65, def: 15, mag: 8, maxMp: 20 },
+    description: '[Rotação · Armadura Híbrida] +65 HP, +15 DEF, +8 MAG, +20 MP.',
+    effect: {},
+  },
 
   // ==========================================================================
-  // 5. RELÍQUIAS & EXCLUSIVOS DOS NPCS DA RUN
+  // 5. RELÍQUIAS (FIXAS + 5 NO POOL ROTATIVO -> 3 POR RUN) & EXCLUSIVOS DOS NPCS
   // ==========================================================================
   {
     id: 'item-pergaminho-rollback',
@@ -454,6 +612,50 @@ export const SHOP_ITEMS: ShopItem[] = [
     effect: { limitGain: 75, healMp: 50 },
   },
   {
+    id: 'item-totem-backup-rot',
+    name: 'Totem de Contingência Sênior',
+    category: 'relic',
+    shopTab: 'relics',
+    rotatingPool: true,
+    price: 290,
+    maxStock: 1,
+    description: '[Rotação · Relíquia] Ressurreição automática contra golpe fatal ou restaura 180 HP e 45 MP.',
+    effect: { healHp: 180, healMp: 45, revive: true },
+  },
+  {
+    id: 'item-cristal-sinergia-rot',
+    name: 'Cristal de Sinergia Fullstack',
+    category: 'relic',
+    shopTab: 'relics',
+    rotatingPool: true,
+    price: 255,
+    maxStock: 1,
+    description: '[Rotação · Relíquia] Eleva ATK, MAG e DEF em +35% simultaneamente por 2 turnos.',
+    effect: { tempAtkPct: 35, tempMagPct: 35, tempDefPct: 35, durationTurns: 2 },
+  },
+  {
+    id: 'item-selo-purificacao-total-rot',
+    name: 'Selo de Auditoria Imaculada',
+    category: 'relic',
+    shopTab: 'relics',
+    rotatingPool: true,
+    price: 215,
+    maxStock: 2,
+    description: '[Rotação · Relíquia] Purifica 1 Maldição, limpa debuffs e restaura 170 HP + 60 MP.',
+    effect: { purifyCurse: true, cureDebuffs: true, healHp: 170, healMp: 60 },
+  },
+  {
+    id: 'item-ampulheta-deadline-rot',
+    name: 'Ampulheta do Prazo Impossível',
+    category: 'relic',
+    shopTab: 'relics',
+    rotatingPool: true,
+    price: 265,
+    maxStock: 1,
+    description: '[Rotação · Relíquia] +90% de Pressão da Entrevista e +20% ATK/MAG por 2 turnos.',
+    effect: { limitGain: 90, tempAtkPct: 20, tempMagPct: 20, durationTurns: 2 },
+  },
+  {
     id: 'item-kael-cristal-mana',
     name: 'Cristal de Cache Puro',
     category: 'consumable',
@@ -472,7 +674,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     price: 145,
     maxStock: 2,
     requiredNpcId: 'henrique',
-    description: '[Exclusivo Henrique · Mágico] Concede +35% ATK e +20% DEF por 3 turnos.',
+    description: '[Exclusivo Eirik Leemer · Mágico] Concede +35% ATK e +20% DEF por 3 turnos.',
     effect: { tempAtkPct: 35, tempDefPct: 20, durationTurns: 3 },
   },
   {
@@ -483,18 +685,18 @@ export const SHOP_ITEMS: ShopItem[] = [
     price: 155,
     maxStock: 2,
     requiredNpcId: 'valdir',
-    description: '[Exclusivo Sr. Valdir · Mágico] Eleva DEF em +40% por 3 turnos e adiciona +30% de Pressão.',
+    description: '[Exclusivo Norberto Rosa · Mágico] Eleva DEF em +40% por 3 turnos e adiciona +30% de Pressão.',
     effect: { tempDefPct: 40, limitGain: 30, durationTurns: 3 },
   },
   {
     id: 'item-khajiit-po-estelar',
-    name: 'Moeda do Khajiit',
+    name: "Moeda de M'aiq",
     category: 'relic',
     shopTab: 'relics',
     price: 250,
     maxStock: 2,
     requiredNpcId: 'khajiit',
-    description: "[Exclusivo J'Zargo-Tech · Raro] +30% ATK, +30% MAG e +40% de Pressão por 2 turnos.",
+    description: "[Exclusivo M'aiq, o Verdadeiro · Raro] +30% ATK, +30% MAG e +40% de Pressão por 2 turnos.",
     effect: { tempAtkPct: 30, tempMagPct: 30, limitGain: 40, durationTurns: 2 },
   },
   {
@@ -505,7 +707,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     price: 125,
     maxStock: 3,
     requiredNpcId: 'helena',
-    description: '[Exclusivo Helena · Mágico] Restaura 120 HP, 40 MP e +25% ATK por 2 turnos.',
+    description: '[Exclusivo Nathys Silva · Mágico] Restaura 120 HP, 40 MP e +25% ATK por 2 turnos.',
     effect: { healHp: 120, healMp: 40, tempAtkPct: 25, durationTurns: 2 },
   },
   {
@@ -516,7 +718,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     price: 225,
     maxStock: 2,
     requiredNpcId: 'bia',
-    description: '[Exclusivo Bia · Raro] Enche +65% da barra de Pressão da Entrevista e cura debuffs.',
+    description: '[Exclusivo Beatriz Santos · Raro] Enche +65% da barra de Pressão da Entrevista e cura debuffs.',
     effect: { limitGain: 65, cureDebuffs: true },
   },
   {
@@ -591,8 +793,8 @@ export function getShopItemTab(item: ShopItem): ShopCategoryTab {
  * Retorna o catálogo dinâmico e rotativo da loja:
  * - Itens fixos de base (consumíveis, purificador, táticos, equipamentos comuns/mágicos e Rollback)
  * - 3 itens exclusivos dos 3 NPCs ativos
- * - Seleção rotativa atualizada a cada nova run (via runSeed):
- *   2 consumíveis rotativos + 2 táticos rotativos + 2 armas rotativas + 2 armaduras/acessórios rotativos + 1 relíquia rotativa.
+ * - Seleção rotativa expandida atualizada a cada nova run (via runSeed):
+ *   3 consumíveis + 3 táticos + 4 armas + 4 armaduras/acessórios + 3 relíquias (17 slots aleatórios/run!).
  * Quando Kael está na run, oferece 10% de desconto de mercador.
  */
 export function getDynamicShopCatalog(activeNpcIds: NpcId[], runSeed?: number): ShopItem[] {
@@ -607,27 +809,27 @@ export function getDynamicShopCatalog(activeNpcIds: NpcId[], runSeed?: number): 
 
   const rotConsumables = pickRotatingSubset(
     SHOP_ITEMS.filter((i) => i.rotatingPool && i.shopTab === 'consumables'),
-    2,
+    SHOP_ROTATING_SLOT_COUNTS.consumables,
     rng,
   );
   const rotBuffs = pickRotatingSubset(
     SHOP_ITEMS.filter((i) => i.rotatingPool && i.shopTab === 'buffs'),
-    2,
+    SHOP_ROTATING_SLOT_COUNTS.buffs,
     rng,
   );
   const rotWeapons = pickRotatingSubset(
     SHOP_ITEMS.filter((i) => i.rotatingPool && i.shopTab === 'weapons'),
-    2,
+    SHOP_ROTATING_SLOT_COUNTS.weapons,
     rng,
   );
   const rotArmor = pickRotatingSubset(
     SHOP_ITEMS.filter((i) => i.rotatingPool && i.shopTab === 'armor_accessories'),
-    2,
+    SHOP_ROTATING_SLOT_COUNTS.armor_accessories,
     rng,
   );
   const rotRelics = pickRotatingSubset(
     SHOP_ITEMS.filter((i) => i.rotatingPool && i.shopTab === 'relics'),
-    1,
+    SHOP_ROTATING_SLOT_COUNTS.relics,
     rng,
   );
 

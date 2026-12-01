@@ -12,6 +12,7 @@ import type {
   BossExpression,
   BossMove,
   CombatAnimTrack,
+  Direction,
   EndingType,
   EquipSlot,
   EquipmentLoadout,
@@ -419,7 +420,7 @@ export function equipItemFromStash(
   ) {
     return {
       ok: false,
-      message: 'Requer a skill Empunhadura Dupla (Sr. Valdir) para 2ª arma na Mão 2.',
+      message: 'Requer a skill Empunhadura Dupla (Norberto Rosa) para 2ª arma na Mão 2.',
     };
   }
 
@@ -641,6 +642,147 @@ export function isPositionBlocked(
   }
 
   return { blocked: false };
+}
+
+function hasTeleportClearance(
+  cx: number,
+  cy: number,
+  unlockedDoorIds: string[],
+  margin: number,
+): boolean {
+  if (cx < 0.045 || cx > 0.948 || cy < 0.052 || cy > 0.872) {
+    return false;
+  }
+  if (isPositionBlocked(cx, cy, unlockedDoorIds).blocked) {
+    return false;
+  }
+  if (margin <= 0) return true;
+  const probes = [
+    [cx - margin, cy],
+    [cx + margin, cy],
+    [cx, cy - margin],
+    [cx, cy + margin],
+  ] as const;
+  for (const [px, py] of probes) {
+    if (isPositionBlocked(px, py, unlockedDoorIds).blocked) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isLineOfSightClear(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  unlockedDoorIds: string[],
+): boolean {
+  const steps = 3;
+  for (let i = 1; i <= steps; i++) {
+    const t = i / (steps + 1);
+    const mx = from.x + (to.x - from.x) * t;
+    const my = from.y + (to.y - from.y) * t;
+    if (isPositionBlocked(mx, my, unlockedDoorIds).blocked) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function computeFacingToward(
+  from: { x: number; y: number },
+  target: { x: number; y: number },
+): Direction {
+  const dx = target.x - from.x;
+  const dy = target.y - from.y;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx >= 0 ? 'right' : 'left';
+  }
+  return dy >= 0 ? 'down' : 'up';
+}
+
+/**
+ * Calcula uma posição segura e válida no chão para o teleporte roxo de Janyel:
+ * - Nunca atravessa paredes ou cai sobre mesas/móveis;
+ * - Permanece na mesma sala (MapZone) do jogador com linha de visão desobstruída;
+ * - Orienta automaticamente Janyel na direção do jogador.
+ */
+export function computeSafeBossTeleportSpot(
+  playerPos: { x: number; y: number },
+  unlockedDoorIds: string[],
+): { pos: { x: number; y: number }; facing: Direction } {
+  const playerZone = resolveMapZone(playerPos.x, playerPos.y);
+  const radii = [0.048, 0.058, 0.040, 0.070, 0.084];
+  const dirs: Array<[number, number]> = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+    [0.707, 0.707],
+    [-0.707, 0.707],
+    [0.707, -0.707],
+    [-0.707, -0.707],
+    [0.894, 0.447],
+    [-0.894, 0.447],
+    [0.894, -0.447],
+    [-0.894, -0.447],
+  ];
+
+  const candidates: Array<{ x: number; y: number }> = [];
+  for (const r of radii) {
+    for (const [ux, uy] of dirs) {
+      candidates.push({
+        x: playerPos.x + ux * r,
+        y: playerPos.y + uy * r,
+      });
+    }
+  }
+
+  // Passo 1: mesma sala, margem folgada contra móveis/paredes e linha de visão limpa
+  for (const c of candidates) {
+    if (
+      resolveMapZone(c.x, c.y) === playerZone &&
+      hasTeleportClearance(c.x, c.y, unlockedDoorIds, 0.008) &&
+      isLineOfSightClear(playerPos, c, unlockedDoorIds)
+    ) {
+      return { pos: c, facing: computeFacingToward(c, playerPos) };
+    }
+  }
+
+  // Passo 2: mesma sala, hitbox exata desobstruída e linha de visão limpa
+  for (const c of candidates) {
+    if (
+      resolveMapZone(c.x, c.y) === playerZone &&
+      hasTeleportClearance(c.x, c.y, unlockedDoorIds, 0) &&
+      isLineOfSightClear(playerPos, c, unlockedDoorIds)
+    ) {
+      return { pos: c, facing: computeFacingToward(c, playerPos) };
+    }
+  }
+
+  // Passo 3: mesma sala e hitbox desobstruída
+  for (const c of candidates) {
+    if (
+      resolveMapZone(c.x, c.y) === playerZone &&
+      hasTeleportClearance(c.x, c.y, unlockedDoorIds, 0)
+    ) {
+      return { pos: c, facing: computeFacingToward(c, playerPos) };
+    }
+  }
+
+  // Passo 4: fallback em qualquer piso livre próximo com linha de visão limpa (ex: batente de porta)
+  for (const c of candidates) {
+    if (
+      hasTeleportClearance(c.x, c.y, unlockedDoorIds, 0) &&
+      isLineOfSightClear(playerPos, c, unlockedDoorIds)
+    ) {
+      return { pos: c, facing: computeFacingToward(c, playerPos) };
+    }
+  }
+
+  return {
+    pos: { ...playerPos },
+    facing: 'down',
+  };
 }
 
 export function movePlayerWithCollisions(

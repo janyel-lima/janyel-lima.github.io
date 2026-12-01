@@ -30,6 +30,7 @@ import {
   NPC_ABOUT_OFFICE,
   NPC_QUEST_CAMEOS,
   getNpcPerspectiveOnColleague,
+  getQuestCameoText,
   getRunCrossTalks,
 } from '../data/crossTalk';
 import {
@@ -56,6 +57,7 @@ import {
   applyQuestSubObjectiveResult,
   computeApproachModifier,
   computeEffectivePlayerStats,
+  computeSafeBossTeleportSpot,
   createEmptyProfileMeta,
   createInitialCombatState,
   createInitialRunState,
@@ -394,18 +396,11 @@ function openDialogue(
   syncBodyState();
 }
 
-function computeBossTeleportSpot(playerPos: { x: number; y: number }): {
-  pos: { x: number; y: number };
-  facing: Direction;
-} {
-  const dx = playerPos.x > 0.75 ? -0.065 : 0.065;
-  return {
-    pos: {
-      x: Math.max(0.06, Math.min(0.93, playerPos.x + dx)),
-      y: Math.max(0.08, Math.min(0.86, playerPos.y - 0.01)),
-    },
-    facing: dx > 0 ? 'left' : 'right',
-  };
+function isNpcKnownToPlayer(save: SaveState, targetId: NpcId): boolean {
+  return (
+    (save.metNpcIds ?? []).includes(targetId) ||
+    (save.knownNpcIdsAtRunStart ?? []).includes(targetId)
+  );
 }
 
 function triggerBossTeleportDialogue(
@@ -417,7 +412,10 @@ function triggerBossTeleportDialogue(
   if (!saveState.value) return;
   if (teleportTimeoutId) clearTimeout(teleportTimeoutId);
 
-  const spot = computeBossTeleportSpot(saveState.value.player.position);
+  const spot = computeSafeBossTeleportSpot(
+    saveState.value.player.position,
+    saveState.value.unlockedDoorIds,
+  );
   bossTeleport.active = true;
   bossTeleport.phase = 'entering';
   bossTeleport.position = spot.pos;
@@ -629,17 +627,20 @@ function confirmSavingThrowResult() {
     text: result.passed ? successText : failText,
   };
 
-  // Etapa 1/3: inclui comentário rápido (cameo) de outro NPC presente na run sobre a situação
+  // Etapa 1/3: comentário coerente de outro colega presente na run (adaptado se já conhece ou ainda não conhece {playerName})
   if (stepIndex === 0) {
-    const otherNpcId = save.activeNpcIds.find((id) => id !== npcId);
+    const otherCandidates = save.activeNpcIds.filter((id) => id !== npcId);
+    // Prefere colega que já conhece o recrutador; se nenhum for conhecido ainda, usa o primeiro presente com diálogo de desconhecido
+    const otherNpcId =
+      otherCandidates.find((id) => isNpcKnownToPlayer(save, id)) ?? otherCandidates[0];
     const lines: DialogueLine[] = [outcomeLine];
     if (otherNpcId && NPC_QUEST_CAMEOS[otherNpcId]) {
-      const cameo = NPC_QUEST_CAMEOS[otherNpcId];
+      const isOtherKnown = isNpcKnownToPlayer(save, otherNpcId);
       lines.push({
         speakerType: 'npc',
         speakerId: otherNpcId,
         speakerName: NPCS[otherNpcId].name,
-        text: result.passed ? cameo.onSuccess : cameo.onFail,
+        text: getQuestCameoText(otherNpcId, result.passed, isOtherKnown),
       });
     }
     openDialogue(`quest-step1-${npcId}`, lines, {
@@ -694,8 +695,9 @@ function openColleagueTopicsMenu(speakerId: NpcId) {
   const choices: DialogueChoice[] = presentOtherIds.map((otherId) => {
     const other = NPCS[otherId];
     const zoneName = MAP_ZONES[other.spawnZoneId]?.name ?? 'Escritório';
+    const knownTag = isNpcKnownToPlayer(save, otherId) ? '' : ' · Ainda não conheceu';
     return {
-      label: `${other.name} (${other.roleTitle} · ${zoneName})`,
+      label: `${other.name} (${other.roleTitle} · ${zoneName}${knownTag})`,
       actionTag: `talk-colleague::${speakerId}::${otherId}`,
     };
   });
@@ -789,7 +791,13 @@ function advanceDialogue(choice?: DialogueChoice) {
     const [, speakerId, targetId] = choice.actionTag.split('::') as [string, NpcId, NpcId];
     activeDialogue.value = null;
     const isPresent = save.activeNpcIds.includes(targetId);
-    const perspective = getNpcPerspectiveOnColleague(speakerId, targetId, isPresent);
+    const isTargetKnown = isNpcKnownToPlayer(save, targetId);
+    const perspective = getNpcPerspectiveOnColleague(
+      speakerId,
+      targetId,
+      isPresent,
+      isTargetKnown,
+    );
     if (perspective) {
       const mappedLines: DialogueLine[] = perspective.lines.map((l) => ({
         speakerType: 'npc',
@@ -799,7 +807,7 @@ function advanceDialogue(choice?: DialogueChoice) {
       }));
       openDialogue(`perspective-${speakerId}-${targetId}`, mappedLines, {
         title: `${NPCS[speakerId].name} sobre ${NPCS[targetId].name} · ${perspective.topic}`,
-        isCrossTalk: isPresent,
+        isCrossTalk: isPresent && isTargetKnown,
       });
     }
     return;
@@ -973,10 +981,13 @@ function interactWithNpc(npcId: NpcId) {
           save.triggeredCrossTalks,
         );
         if (nextTalk) {
-          pushToast(
-            `Nova conversa de equipe disponível com ${NPCS[nextTalk.npcA === npcId ? nextTalk.npcB : nextTalk.npcA].name}!`,
-            'info',
-          );
+          const otherId = nextTalk.npcA === npcId ? nextTalk.npcB : nextTalk.npcA;
+          if (isNpcKnownToPlayer(save, otherId)) {
+            pushToast(
+              `Nova conversa de equipe disponível com ${NPCS[otherId].name}!`,
+              'info',
+            );
+          }
         }
       },
     });
@@ -994,10 +1005,12 @@ function interactWithNpc(npcId: NpcId) {
   if (pendingCrossTalk) {
     const otherId =
       pendingCrossTalk.npcA === npcId ? pendingCrossTalk.npcB : pendingCrossTalk.npcA;
-    extraChoices.push({
-      label: `Conversa de Equipe: ${npc.name} × ${NPCS[otherId].name}`,
-      actionTag: `crosstalk::${pendingCrossTalk.pairKey}`,
-    });
+    if (isNpcKnownToPlayer(save, otherId)) {
+      extraChoices.push({
+        label: `Conversa de Equipe: ${npc.name} × ${NPCS[otherId].name}`,
+        actionTag: `crosstalk::${pendingCrossTalk.pairKey}`,
+      });
+    }
   }
   extraChoices.push({
     label: 'Perguntar sobre os colegas presentes hoje',

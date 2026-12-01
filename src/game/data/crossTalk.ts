@@ -1,16 +1,19 @@
 // ============================================================================
-// CROSS-TALK ENGINE — MATRIZ COMPLETA DOS 28 PARES DE NPCS (C(8,2) = 28)
+// CONVERSAS DE EQUIPE — MATRIZ COMPLETA DOS 28 PARES DE NPCS (C(8,2) = 28)
 // Sempre que dois NPCs são sorteados na mesma run, comentam um sobre o outro.
+// Inclui reações coerentes para colegas já conhecidos vs. desconhecidos!
 // ============================================================================
 
 import type { CrossTalkEntry, NpcId } from '../types';
+import { MAP_ZONES } from './mapConfig';
+import { NPCS } from './npcs';
 
 export function makeCrossTalkPairKey(a: NpcId, b: NpcId): string {
   return [a, b].sort().join('::');
 }
 
 const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
-  // 1. Kael + Henrique
+  // 1. Kael + Eirik Leemer
   {
     npcA: 'kael',
     npcB: 'henrique',
@@ -18,7 +21,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'kael',
-        text: 'Henrique ainda acha que código limpo sozinho segura o ataque do Janyel. Fala sério, {playerName}, traz uns elixires meus também!',
+        text: 'Eirik Leemer ainda acha que código limpo sozinho segura o ataque do Janyel. Fala sério, {playerName}, traz uns elixires meus também!',
       },
       {
         speaker: 'henrique',
@@ -26,7 +29,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 2. Kael + Valdir
+  // 2. Kael + Norberto Rosa
   {
     npcA: 'kael',
     npcB: 'valdir',
@@ -38,11 +41,11 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'kael',
-        text: 'Relaxa, Sr. Valdir! Tudo lançado em centro de custo de "Inovação & Café". {playerName}, aproveita antes que ele taxe o Dual Cast.',
+        text: 'Relaxa, Norberto! Tudo lançado em centro de custo de "Inovação & Café". {playerName}, aproveita antes que ele taxe o Dual Cast.',
       },
     ],
   },
-  // 3. Kael + Khajiit
+  // 3. Kael + M'aiq, o Verdadeiro
   {
     npcA: 'kael',
     npcB: 'khajiit',
@@ -50,15 +53,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'khajiit',
-        text: "Kael vende poções brilhantes, mas J'Zargo-Tech possui peças de silício que nem a diretoria conhece.",
+        text: "Kael vende poções brilhantes, mas M'aiq, o Verdadeiro possui peças de silício que nem a diretoria conhece.",
       },
       {
         speaker: 'kael',
-        text: 'Olha só quem fala! Metade dos seus cabos banhados a ouro veio da minha sala de servidores, gato malandro!',
+        text: "Olha só quem fala! Metade dos seus cabos banhados a ouro veio da minha sala de servidores, M'aiq malandro!",
       },
     ],
   },
-  // 4. Kael + Helena
+  // 4. Kael + Nathys Silva
   {
     npcA: 'kael',
     npcB: 'helena',
@@ -70,11 +73,11 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'kael',
-        text: 'Cliente VIP merece desconto! {playerName}, se a Helena aprovar seu plano, te dou até uma dica extra sobre a segunda fase do Boss.',
+        text: 'Cliente VIP merece desconto! {playerName}, se a Nathys aprovar seu plano, te dou até uma dica extra sobre a segunda fase do Boss.',
       },
     ],
   },
-  // 5. Kael + Bia
+  // 5. Kael + Beatriz Santos
   {
     npcA: 'kael',
     npcB: 'bia',
@@ -86,7 +89,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'kael',
-        text: 'E dobrou minhas vendas no andar inteiro! UX bom converte até recrutador cético, né {playerName}?',
+        text: 'E dobrou minhas vendas no andar inteiro! UX bom da Beatriz converte até recrutador cético, né {playerName}?',
       },
     ],
   },
@@ -122,7 +125,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 8. Henrique + Valdir
+  // 8. Eirik Leemer + Norberto Rosa
   {
     npcA: 'henrique',
     npcB: 'valdir',
@@ -130,15 +133,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'valdir',
-        text: 'Henrique é o melhor engenheiro da casa, mas às vezes esquece que o conselho quer o gráfico pronto antes do almoço.',
+        text: 'Eirik Leemer é o melhor engenheiro da casa, mas às vezes esquece que o conselho quer o gráfico pronto antes do almoço.',
       },
       {
         speaker: 'henrique',
-        text: 'E o Sr. Valdir esquece que o Janyel entregava os dois: arquitetura limpa e prazo batido. Boa sorte superando esse padrão, {playerName}.',
+        text: 'E o Norberto Rosa esquece que o Janyel entregava os dois: arquitetura limpa e prazo batido. Boa sorte superando esse padrão, {playerName}.',
       },
     ],
   },
-  // 9. Henrique + Khajiit
+  // 9. Eirik Leemer + M'aiq, o Verdadeiro
   {
     npcA: 'henrique',
     npcB: 'khajiit',
@@ -146,15 +149,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'henrique',
-        text: "J'Zargo-Tech vive mexendo nos clusters do Open Space. Estranhamente, depois que ele encosta, a latência cai pela metade.",
+        text: "M'aiq, o Verdadeiro vive mexendo nos clusters do Open Space. Estranhamente, depois que ele encosta, a latência cai pela metade.",
       },
       {
         speaker: 'khajiit',
-        text: "Henrique entende o aço da lógica. Se {playerName} combinar nossa força com a precisão de J'Zargo, o Boss sentirá o impacto.",
+        text: "Eirik entende o aço da lógica. Se {playerName} combinar nossa força com a precisão de M'aiq, o Boss sentirá o impacto.",
       },
     ],
   },
-  // 10. Henrique + Helena
+  // 10. Eirik Leemer + Nathys Silva
   {
     npcA: 'henrique',
     npcB: 'helena',
@@ -162,15 +165,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'helena',
-        text: 'Henrique e Janyel formavam a dupla mais confiável da arquitetura. Quando o alarme tocava, eles já estavam com o fix pronto.',
+        text: 'Eirik Leemer e Janyel formavam a dupla mais confiável da arquitetura. Quando o alarme tocava, eles já estavam com o fix pronto.',
       },
       {
         speaker: 'henrique',
-        text: 'Só porque a Helena segurava o escopo como uma muralha. {playerName}, escute os conselhos dela sobre ritmo de combate.',
+        text: 'Só porque a Nathys Silva segurava o escopo como uma muralha. {playerName}, escute os conselhos dela sobre ritmo de combate.',
       },
     ],
   },
-  // 11. Henrique + Bia
+  // 11. Eirik Leemer + Beatriz Santos
   {
     npcA: 'henrique',
     npcB: 'bia',
@@ -178,15 +181,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'bia',
-        text: 'O Henrique faz cara de sério no escritório, mas ele adora quando a gente coloca animação fluida nas telas dele!',
+        text: 'O Eirik faz cara de sério no escritório, mas ele adora quando a gente coloca animação fluida nas telas dele!',
       },
       {
         speaker: 'henrique',
-        text: 'Desde que não quebre o contrato da API, eu aplaudo de pé. Janyel inclusive aprendeu muito equilibrando esses dois mundos.',
+        text: 'Desde que não quebre o contrato da API, eu aplaudo de pé, Beatriz. Janyel inclusive aprendeu muito equilibrando esses dois mundos.',
       },
     ],
   },
-  // 12. Henrique + Espectro
+  // 12. Eirik Leemer + Espectro
   {
     npcA: 'henrique',
     npcB: 'espectro',
@@ -194,7 +197,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'espectro',
-        text: 'Henrique... você ainda lembra da noite em que o servidor antigo caiu e apenas uma pessoa ficou para reescrever o módulo inteiro?',
+        text: 'Eirik... você ainda lembra da noite em que o servidor antigo caiu e apenas uma pessoa ficou para reescrever o módulo inteiro?',
       },
       {
         speaker: 'henrique',
@@ -202,7 +205,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 13. Henrique + Dona Cida
+  // 13. Eirik Leemer + Dona Cida
   {
     npcA: 'henrique',
     npcB: 'cida',
@@ -210,7 +213,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'cida',
-        text: 'Se eu não levasse bolo e café pro escritório do Henrique, ele esquecia até de almoçar olhando aquelas telas pretas.',
+        text: 'Se eu não levasse bolo e café pro escritório do Eirik, ele esquecia até de almoçar olhando aquelas telas pretas.',
       },
       {
         speaker: 'henrique',
@@ -218,7 +221,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 14. Valdir + Khajiit
+  // 14. Norberto Rosa + M'aiq, o Verdadeiro
   {
     npcA: 'valdir',
     npcB: 'khajiit',
@@ -226,15 +229,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'valdir',
-        text: "Não faço ideia de como J'Zargo-Tech passou pelo RH, mas enquanto os indicadores de rede estiverem em 99,9%, não vou questionar.",
+        text: "Não faço ideia de como M'aiq, o Verdadeiro passou pelo RH, mas enquanto os indicadores de rede estiverem em 99,9%, não vou questionar.",
       },
       {
         speaker: 'khajiit',
-        text: "Sr. Valdir gosta de números verdes. J'Zargo entrega números verdes... e flechas certeiras para {playerName}.",
+        text: "Norberto Rosa gosta de números verdes. M'aiq entrega números verdes... e flechas certeiras para {playerName}.",
       },
     ],
   },
-  // 15. Valdir + Helena
+  // 15. Norberto Rosa + Nathys Silva
   {
     npcA: 'valdir',
     npcB: 'helena',
@@ -242,15 +245,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'helena',
-        text: 'Sr. Valdir e eu discordamos no método, mas concordamos no essencial: um candidato desse calibre não aparece todo trimestre.',
+        text: 'Norberto Rosa e eu discordamos no método, mas concordamos no essencial: um candidato desse calibre não aparece todo trimestre.',
       },
       {
         speaker: 'valdir',
-        text: 'Exatamente. {playerName}, se passar pelas nossas validações na Sala Executiva, terá respaldo de diretoria para fechar a vaga.',
+        text: 'Exatamente, Nathys. {playerName}, se passar pelas nossas validações na Sala Executiva, terá respaldo de diretoria para fechar a vaga.',
       },
     ],
   },
-  // 16. Valdir + Bia
+  // 16. Norberto Rosa + Beatriz Santos
   {
     npcA: 'valdir',
     npcB: 'bia',
@@ -258,15 +261,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'bia',
-        text: 'O Sr. Valdir quase desmaiou quando eu sugeri colocar um minigame no meio do portfólio corporativo.',
+        text: 'O Norberto quase desmaiou quando eu sugeri colocar um minigame no meio do portfólio corporativo.',
       },
       {
         speaker: 'valdir',
-        text: 'Até eu ver a taxa de engajamento dos recrutadores subir 300%. Dou o braço a torcer quando os dados provam o valor.',
+        text: 'Até eu ver a taxa de engajamento dos recrutadores subir 300%, Beatriz. Dou o braço a torcer quando os dados provam o valor.',
       },
     ],
   },
-  // 17. Valdir + Espectro
+  // 17. Norberto Rosa + Espectro
   {
     npcA: 'valdir',
     npcB: 'espectro',
@@ -274,7 +277,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'espectro',
-        text: 'Valdir... você ainda guarda o relatório da entrevista de 2019 trancado na sala pequena?',
+        text: 'Norberto... você ainda guarda o relatório da entrevista de 2019 trancado na sala pequena?',
       },
       {
         speaker: 'valdir',
@@ -282,7 +285,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 18. Valdir + Dona Cida
+  // 18. Norberto Rosa + Dona Cida
   {
     npcA: 'valdir',
     npcB: 'cida',
@@ -290,7 +293,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'cida',
-        text: 'Pode ser gerente, diretor ou CEO: na minha cantina o Sr. Valdir espera o café passar igual todo mundo!',
+        text: 'Pode ser gerente, diretor ou CEO: na minha cantina o Norberto Rosa espera o café passar igual todo mundo!',
       },
       {
         speaker: 'valdir',
@@ -298,7 +301,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 19. Khajiit + Helena
+  // 19. M'aiq, o Verdadeiro + Nathys Silva
   {
     npcA: 'khajiit',
     npcB: 'helena',
@@ -306,15 +309,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'helena',
-        text: "J'Zargo-Tech sempre some das dailies, mas entrega três tarefas antes de alguém abrir o Jira.",
+        text: "M'aiq, o Verdadeiro sempre some das dailies, mas entrega três tarefas antes de alguém abrir o Jira.",
       },
       {
         speaker: 'khajiit',
-        text: "Reuniões longas embotam as garras. J'Zargo prefere três disparos rápidos — assim como ensinará a {playerName}.",
+        text: "Reuniões longas embotam as garras, Nathys. M'aiq prefere três disparos rápidos — assim como ensinará a {playerName}.",
       },
     ],
   },
-  // 20. Khajiit + Bia
+  // 20. M'aiq, o Verdadeiro + Beatriz Santos
   {
     npcA: 'khajiit',
     npcB: 'bia',
@@ -322,15 +325,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'bia',
-        text: "Eu amo o manto roxo do J'Zargo-Tech! O único problema é que ele derruba pelo nos meus cadernos do lounge.",
+        text: "Eu amo o manto roxo do M'aiq! O único problema é que ele derruba pelo nos meus cadernos do lounge.",
       },
       {
         speaker: 'khajiit',
-        text: "Pelo de Khajiit traz sorte em deploys de sexta-feira! Bia sabe que a estética de J'Zargo é impecável.",
+        text: "Pelo de Khajiit traz sorte em deploys de sexta-feira! Beatriz Santos sabe que a estética de M'aiq é impecável.",
       },
     ],
   },
-  // 21. Khajiit + Espectro
+  // 21. M'aiq, o Verdadeiro + Espectro
   {
     npcA: 'khajiit',
     npcB: 'espectro',
@@ -338,7 +341,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'khajiit',
-        text: "Os pelos da nuca de J'Zargo arrepiam quando aquele fantasma passa pela copa... mas ele conhece segredos valiosos.",
+        text: "Os pelos da nuca de M'aiq arrepiam quando aquele fantasma passa pela copa... mas ele conhece segredos valiosos.",
       },
       {
         speaker: 'espectro',
@@ -346,7 +349,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 22. Khajiit + Dona Cida
+  // 22. M'aiq, o Verdadeiro + Dona Cida
   {
     npcA: 'khajiit',
     npcB: 'cida',
@@ -354,15 +357,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'cida',
-        text: "O bichano aí vive rondando a porta da cantina por causa do pão de queijo. Mas é um amor quando não mexe nos fios!",
+        text: "O M'aiq vive rondando a porta da cantina por causa do pão de queijo. Mas é um amor quando não mexe nos fios!",
       },
       {
         speaker: 'khajiit',
-        text: "Dona Cida prepara iguarias dignas das areias de Elsweyr. J'Zargo jamais tocaria nos disjuntores dela.",
+        text: "Dona Cida prepara iguarias dignas das areias de Elsweyr. M'aiq jamais tocaria nos disjuntores dela.",
       },
     ],
   },
-  // 23. Helena + Bia
+  // 23. Nathys Silva + Beatriz Santos
   {
     npcA: 'helena',
     npcB: 'bia',
@@ -370,15 +373,15 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'bia',
-        text: 'A Helena é minha heroína! Ela traduz minhas ideias malucas em roadmap antes mesmo do time entrar em pânico.',
+        text: 'A Nathys Silva é minha heroína! Ela traduz minhas ideias malucas em roadmap antes mesmo do time entrar em pânico.',
       },
       {
         speaker: 'helena',
-        text: 'Com a criatividade da Bia e a execução do Janyel, o produto voava. {playerName}, use esse equilíbrio a seu favor na batalha.',
+        text: 'Com a criatividade da Beatriz e a execução do Janyel, o produto voava. {playerName}, use esse equilíbrio a seu favor na batalha.',
       },
     ],
   },
-  // 24. Helena + Espectro
+  // 24. Nathys Silva + Espectro
   {
     npcA: 'helena',
     npcB: 'espectro',
@@ -386,7 +389,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
     lines: [
       {
         speaker: 'espectro',
-        text: 'Helena comanda com firmeza, mas já viu recrutadores brilhantes travarem quando o candidato começa a fazer perguntas de volta.',
+        text: 'Nathys comanda com firmeza, mas já viu recrutadores brilhantes travarem quando o candidato começa a fazer perguntas de volta.',
       },
       {
         speaker: 'helena',
@@ -394,7 +397,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
     ],
   },
-  // 25. Helena + Dona Cida
+  // 25. Nathys Silva + Dona Cida
   {
     npcA: 'helena',
     npcB: 'cida',
@@ -406,11 +409,11 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'cida',
-        text: 'E você cuida direitinho desse pessoal, Helena! {playerName}, com o apoio de nós duas você não cai fácil lá em cima.',
+        text: 'E você cuida direitinho desse pessoal, Nathys! {playerName}, com o apoio de nós duas você não cai fácil lá em cima.',
       },
     ],
   },
-  // 26. Bia + Espectro
+  // 26. Beatriz Santos + Espectro
   {
     npcA: 'bia',
     npcB: 'espectro',
@@ -422,11 +425,11 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'espectro',
-        text: 'Pelo menos alguém nesta empresa aprecia minha aura etérea... Ajude {playerName} a não virar o próximo fantasma do RH, Bia.',
+        text: 'Pelo menos alguém nesta empresa aprecia minha aura etérea... Ajude {playerName} a não virar o próximo fantasma do RH, Beatriz.',
       },
     ],
   },
-  // 27. Bia + Dona Cida
+  // 27. Beatriz Santos + Dona Cida
   {
     npcA: 'bia',
     npcB: 'cida',
@@ -438,7 +441,7 @@ const RAW_CROSS_TALKS: Array<Omit<CrossTalkEntry, 'pairKey'>> = [
       },
       {
         speaker: 'cida',
-        text: 'E vocês rabiscavam até os guardanapos! {playerName}, se quiser entender o candidato de verdade, olhe além do currículo frio.',
+        text: 'E vocês rabiscavam até os guardanapos, Beatriz! {playerName}, se quiser entender o candidato de verdade, olhe além do currículo frio.',
       },
     ],
   },
@@ -478,7 +481,7 @@ export function getCrossTalk(npcA: NpcId, npcB: NpcId): CrossTalkEntry | null {
 }
 
 /**
- * Retorna os 3 pares de Cross-Talk ativos para os 3 NPCs sorteados na run atual.
+ * Retorna os 3 pares de conversas de equipe ativos para os 3 NPCs sorteados na run atual.
  */
 export function getRunCrossTalks(activeNpcIds: [NpcId, NpcId, NpcId]): CrossTalkEntry[] {
   const [a, b, c] = activeNpcIds;
@@ -488,7 +491,7 @@ export function getRunCrossTalks(activeNpcIds: [NpcId, NpcId, NpcId]): CrossTalk
 }
 
 // ----------------------------------------------------------------------------
-// 2. CONVERSAS UNIVERSAIS: TODO NPC PODE FALAR SOBRE JANYEL, ORION CORP E TODOS OS COLEGAS
+// 2. CONVERSAS UNIVERSAIS: TODO NPC PODE FALAR SOBRE JANYEL E ORION CORP
 // ----------------------------------------------------------------------------
 export const NPC_ABOUT_JANYEL: Record<NpcId, string[]> = {
   kael: [
@@ -504,7 +507,7 @@ export const NPC_ABOUT_JANYEL: Record<NpcId, string[]> = {
     'Ele respeita recrutadores que chegam com dados concretos e artefatos completos. Improviso não funciona naquela sala.',
   ],
   khajiit: [
-    "J'Zargo-Tech já testou a velocidade de reação do Janyel. O mago Fullstack enxerga gargalos antes mesmo dos logs aparecerem.",
+    "M'aiq, o Verdadeiro já testou a velocidade de reação do Janyel. O mago Fullstack enxerga gargalos antes mesmo dos logs aparecerem.",
     'Leve golpes múltiplos e equipamentos rápidos, {playerName}. Quando o Docker Shield dele subir, habilidades perfurantes brilham.',
   ],
   helena: [
@@ -539,12 +542,12 @@ export const NPC_ABOUT_OFFICE: Record<NpcId, string[]> = {
     'Quem se prepara bem acumula Bênçãos, equipamentos de 6 slots e chega na Sala do Boss com vantagem clara no balanço de forças.',
   ],
   khajiit: [
-    "J'Zargo-Tech escondeu e encontrou muitas maravilhas nos móveis deste escritório. Todo ponto \"???\" testa sua força, magia ou agilidade!",
+    "M'aiq, o Verdadeiro escondeu e encontrou muitas maravilhas nos móveis deste escritório. Todo ponto \"???\" testa sua força, magia ou agilidade!",
     'Se a sorte falhar e uma Maldição grudar no seu crachá, não entre em pânico — visite a loja e compre um purificador antes de subir.',
   ],
   helena: [
     'Cada missão aqui funciona como uma sprint em 3 entregas: Protótipo (1/3), MVP (2/3) e Release Lendária (3/3). Planeje seus testes com calma!',
-    'Ah, e converse bastante com todos nós — ouvir o que cada colega fala sobre o resto do time ajuda a entender todas as engrenagens da Orion Corp.',
+    'Ah, e converse bastante com todos nós — ouvir o que cada colega fala sobre quem está no andar ajuda a entender todas as engrenagens da Orion Corp.',
   ],
   bia: [
     'Eu adoro os segredos escondidos atrás da TV do lounge e nos sofás! Nunca dá pra saber o que tem num ponto "???" até investigar.',
@@ -560,68 +563,200 @@ export const NPC_ABOUT_OFFICE: Record<NpcId, string[]> = {
   ],
 };
 
-/**
- * Comentários rápidos que outro NPC ativo faz (cameo) quando o jogador conclui
- * uma sub-etapa de questline no escritório!
- */
-export const NPC_QUEST_CAMEOS: Record<NpcId, { onSuccess: string; onFail: string }> = {
-  kael: {
-    onSuccess: 'Kael manda no chat interno: "Boa, {playerName}! Essa etapa saiu lisinha — segue firme que a relíquia tá quase no grau!"',
-    onFail: 'Kael manda no chat interno: "Opa, deu uma oscilada aí, {playerName}! Relaxa, ainda tem etapa pra garantir pelo menos um MVP!"',
-  },
-  henrique: {
-    onSuccess: 'Henrique comenta do corredor: "Execução limpa, {playerName}. Esse nível de critério vai fazer diferença lá em cima."',
-    onFail: 'Henrique comenta do corredor: "Tropeço faz parte de deploy real, {playerName}. Ajusta a rota na próxima etapa."',
-  },
-  valdir: {
-    onSuccess: 'Sr. Valdir anota no tablet: "Marco entregue dentro do prazo, {playerName}. Excelente consistência operacional."',
-    onFail: 'Sr. Valdir franze a testa: "Desvio registrado na etapa, {playerName}. Compense nas próximas entregas para salvar o indicador."',
-  },
-  khajiit: {
-    onSuccess: 'J\'Zargo-Tech sussurra das sombras: "Garras precisas, {playerName}! O brilho dessa conquista já chega até o Open Space."',
-    onFail: 'J\'Zargo-Tech balança a cauda: "A sorte piscou desta vez, mas um bom caçador sempre acerta o próximo disparo!"',
-  },
-  helena: {
-    onSuccess: 'Helena vibra no canal da squad: "Mandou muito bem nessa entrega, {playerName}! Ritmo de sprint impecável!"',
-    onFail: 'Helena envia um alerta gentil: "Sem pânico com esse bloqueio, {playerName} — foco total na próxima etapa da quest!"',
-  },
-  bia: {
-    onSuccess: 'Bia reage com estrelinhas: "Amei a execução, {playerName}! Já estou até vendo o artefato completo saindo do forno!"',
-    onFail: 'Bia manda um emoji encorajador: "Acontece até nos melhores protótipos! Respira fundo e arrasa na próxima etapa!"',
-  },
-  espectro: {
-    onSuccess: 'Um sussurro do Espectro ecoa: "Você já superou onde eu falhei em 2019, {playerName}... continue avançando."',
-    onFail: 'Um arrepio do Espectro passa pelo ar: "Cuidado com as falhas acumuladas, {playerName}... o candidato sente cada hesitação."',
-  },
-  cida: {
-    onSuccess: 'Dona Cida sorri de longe: "Isso mesmo, {playerName}! Trabalho bem feito dá até gosto de ver — separa um cafezinho pra comemorar!"',
-    onFail: 'Dona Cida acena com carinho: "Não desanima não, meu bem! Toma fôlego que na próxima etapa você acerta em cheio!"',
-  },
-};
+// ----------------------------------------------------------------------------
+// 3. INTERAÇÕES MID-QUESTLINE (COERENTES PARA COLEGA CONHECIDO vs DESCONHECIDO)
+// ----------------------------------------------------------------------------
+export interface NpcQuestCameoPack {
+  known: { onSuccess: string; onFail: string };
+  stranger: { onSuccess: string; onFail: string };
+  /** Compatibilidade direta (mesmo texto de known) */
+  onSuccess: string;
+  onFail: string;
+}
+
+function buildCameoPack(
+  known: { onSuccess: string; onFail: string },
+  stranger: { onSuccess: string; onFail: string },
+): NpcQuestCameoPack {
+  return {
+    known,
+    stranger,
+    onSuccess: known.onSuccess,
+    onFail: known.onFail,
+  };
+}
 
 /**
- * Permite que qualquer NPC comente sobre QUALQUER um dos outros 7 colegas,
- * estejam eles presentes nesta run ou não ("todos podem falar de tudo e todas").
+ * Comentários rápidos que outro NPC ativo faz quando o jogador conclui
+ * a 1ª sub-etapa de uma questline — adaptando o tom conforme o NPC já
+ * conheça ou ainda não tenha sido apresentado ao jogador!
+ */
+export const NPC_QUEST_CAMEOS: Record<NpcId, NpcQuestCameoPack> = {
+  kael: buildCameoPack(
+    {
+      onSuccess:
+        'Kael manda no chat interno: "Boa, {playerName}! Essa etapa saiu lisinha — segue firme que a relíquia tá quase no grau!"',
+      onFail:
+        'Kael manda no chat interno: "Opa, deu uma oscilada aí, {playerName}! Relaxa, ainda tem etapa pra garantir pelo menos um MVP!"',
+    },
+    {
+      onSuccess:
+        'Uma mensagem animada surge no chat interno — "Opa, ainda não fomos apresentados! Sou o Kael, aqui dos suprimentos da recepção. Vi esse seu movimento no sistema — mandou bem demais! Passa lá depois pra gente se conhecer!"',
+      onFail:
+        'Uma mensagem surge no chat interno — "Ei, você deve ser o recrutador novo! Sou o Kael, aqui da recepção. Vi um alerta piscar no sistema, mas relaxa que ainda tem etapa pela frente. Passa na recepção depois pra eu me apresentar!"',
+    },
+  ),
+  henrique: buildCameoPack(
+    {
+      onSuccess:
+        'Eirik Leemer comenta do corredor: "Execução limpa, {playerName}. Esse nível de critério vai fazer diferença lá em cima."',
+      onFail:
+        'Eirik Leemer comenta do corredor: "Tropeço faz parte de deploy real, {playerName}. Ajusta a rota na próxima etapa."',
+    },
+    {
+      onSuccess:
+        'Um engenheiro que você ainda não conheceu acena do corredor: "Execução bem limpa! Sou Eirik Leemer, do Escritório Esquerdo — quando tiver um minuto, passa na minha sala pra nos apresentarmos."',
+      onFail:
+        'Um engenheiro que você ainda não conheceu comenta de passagem: "Tropeço faz parte de deploy real, recrutador. Sou Eirik Leemer, do Escritório Esquerdo — dá uma passada lá quando puder."',
+    },
+  ),
+  valdir: buildCameoPack(
+    {
+      onSuccess:
+        'Norberto Rosa anota no tablet: "Marco entregue dentro do prazo, {playerName}. Excelente consistência operacional."',
+      onFail:
+        'Norberto Rosa franze a testa: "Desvio registrado na etapa, {playerName}. Compense nas próximas entregas para salvar o indicador."',
+    },
+    {
+      onSuccess:
+        'Um gerente de terno impecável anota algo no tablet ao observar à distância: "Marco bem entregue. Ainda não nos apresentamos — sou Norberto Rosa, na recepção. Passe falar comigo quando concluir aí."',
+      onFail:
+        'Um gerente de terno impecável franze a testa ao notar o alerta no tablet: "Desvio de execução logo na primeira etapa... Sou Norberto Rosa, da gestão. Venha à recepção se apresentar quando terminar."',
+    },
+  ),
+  khajiit: buildCameoPack(
+    {
+      onSuccess:
+        "M'aiq, o Verdadeiro sussurra do corredor: \"Garras precisas, {playerName}! M'aiq aprova o brilho dessa conquista.\"",
+      onFail:
+        "M'aiq, o Verdadeiro balança a cauda: \"A sorte piscou desta vez, {playerName}, mas um bom caçador sempre acerta o próximo disparo!\"",
+    },
+    {
+      onSuccess:
+        "Um olhar felino observa do Open Space — \"M'aiq, o Verdadeiro ainda não sabe seu nome, viajante, mas reconhece mãos habilidosas quando vê! Venha conversar com M'aiq mais tarde.\"",
+      onFail:
+        "Uma voz enigmática ecoa do Open Space — \"M'aiq ainda não foi apresentado a você, novo recrutador, mas diz uma verdade: um tropeço no começo não define a caçada. Procure M'aiq quando quiser.\"",
+    },
+  ),
+  helena: buildCameoPack(
+    {
+      onSuccess:
+        'Nathys Silva vibra no canal da squad: "Mandou muito bem nessa entrega, {playerName}! Ritmo de sprint impecável!"',
+      onFail:
+        'Nathys Silva envia um alerta gentil: "Sem pânico com esse bloqueio, {playerName} — foco total na próxima etapa da quest!"',
+    },
+    {
+      onSuccess:
+        'Uma notificação surge no canal da squad — "Oi! Acho que ainda não nos conhecemos — sou a Nathys Silva, Tech Lead no Open Space. Belo ritmo nessa primeira entrega! Passa lá depois pra gente alinhar!"',
+      onFail:
+        'Uma notificação chega no canal da squad — "Oi! Ainda não nos apresentamos — sou a Nathys Silva, Tech Lead. Vi que travou um ponto aí, mas sem pânico: foca na próxima etapa e passa no Open Space depois!"',
+    },
+  ),
+  bia: buildCameoPack(
+    {
+      onSuccess:
+        'Beatriz Santos reage com estrelinhas: "Amei a execução, {playerName}! Já estou até vendo o artefato completo saindo do forno!"',
+      onFail:
+        'Beatriz Santos manda um emoji encorajador: "Acontece até nos melhores protótipos, {playerName}! Respira fundo e arrasa na próxima etapa!"',
+    },
+    {
+      onSuccess:
+        'Alguém reage com estrelinhas no mural interno — "Oiii! Ainda não te conheço pessoalmente, mas sou a Beatriz Santos, do Lounge! Amei como você resolveu essa etapa — vem dar um oi lá depois!"',
+      onFail:
+        'Uma mensagem simpática pipoca no chat — "Ei, recrutador novo! Sou a Beatriz Santos, designer ali no Lounge. Acontece até nos melhores protótipos! Respira fundo e passa lá pra gente se conhecer!"',
+    },
+  ),
+  espectro: buildCameoPack(
+    {
+      onSuccess:
+        'Um sussurro do Espectro ecoa: "Você já superou onde eu falhei em 2019, {playerName}... continue avançando."',
+      onFail:
+        'Um arrepio do Espectro passa pelo ar: "Cuidado com as falhas acumuladas, {playerName}... o candidato sente cada hesitação."',
+    },
+    {
+      onSuccess:
+        'Um sussurro gelado percorre o corredor — "Ainda não nos encontramos na Copa Express, estranho... mas sua firmeza nessa etapa ecoou até os arquivos de 2019. Procure o Espectro quando tiver coragem."',
+      onFail:
+        'Um arrepio desconhecido cruza o ar — "Ainda não sei seu nome, novo recrutador... mas o Espectro da Copa Express sentiu essa falha. Venha falar comigo antes de repetir os erros de 2019."',
+    },
+  ),
+  cida: buildCameoPack(
+    {
+      onSuccess:
+        'Dona Cida sorri de longe: "Isso mesmo, {playerName}! Trabalho bem feito dá até gosto de ver — separa um cafezinho pra comemorar!"',
+      onFail:
+        'Dona Cida acena com carinho: "Não desanima não, {playerName}! Toma fôlego que na próxima etapa você acerta em cheio!"',
+    },
+    {
+      onSuccess:
+        'Uma senhora simpática sorri ao passar perto do corredor: "Olha só que capricho! Ainda não sei seu nome, meu bem — sou a Dona Cida da cantina! Passa lá depois pra gente se conhecer e tomar um cafezinho!"',
+      onFail:
+        'Uma senhora acolhedora acena de longe: "Não fica triste com esse tropeço não, meu bem! Sou a Dona Cida — quando quiser um fôlego e um café fresquinho, vem se apresentar ali no Open Space!"',
+    },
+  ),
+};
+
+export function getQuestCameoText(npcId: NpcId, passed: boolean, isKnown: boolean): string {
+  const pack = NPC_QUEST_CAMEOS[npcId];
+  const branch = isKnown ? pack.known : pack.stranger;
+  return passed ? branch.onSuccess : branch.onFail;
+}
+
+/**
+ * Permite que qualquer NPC comente sobre colegas.
+ * Quando o colega alvo está presente E já conhece o jogador, toca a interação de equipe em dupla.
+ * Quando o colega alvo ainda NÃO foi conhecido pelo jogador (ou está em home office),
+ * apenas o NPC falante comenta sobre ele sem gerar um diálogo incoerente de alguém desconhecido!
  */
 export function getNpcPerspectiveOnColleague(
   speakerId: NpcId,
   targetId: NpcId,
   isTargetPresentInRun: boolean,
+  isTargetKnown = true,
 ): { topic: string; lines: Array<{ speaker: NpcId; text: string }> } | null {
   if (speakerId === targetId) return null;
   const entry = getCrossTalk(speakerId, targetId);
   if (!entry) return null;
 
-  if (isTargetPresentInRun) {
+  if (isTargetPresentInRun && isTargetKnown) {
     return {
       topic: entry.topic,
       lines: entry.lines,
     };
   }
 
-  // Quando o outro colega não está no andar nesta run, o NPC atual fala sozinho sobre ele
+  const targetNpc = NPCS[targetId];
+  const targetZoneName = MAP_ZONES[targetNpc.spawnZoneId]?.name ?? 'Escritório';
   const speakerLine = entry.lines.find((l) => l.speaker === speakerId) ?? entry.lines[0];
   const otherLine = entry.lines.find((l) => l.speaker !== speakerId);
+
+  if (isTargetPresentInRun && !isTargetKnown) {
+    return {
+      topic: `${entry.topic} (Ainda não se apresentaram)`,
+      lines: [
+        {
+          speaker: speakerId,
+          text: `Você ainda não falou com ${targetNpc.name}, né? ${speakerLine.text}`,
+        },
+        {
+          speaker: speakerId,
+          text: `Se quiser conhecer ${targetNpc.name} pessoalmente hoje, procure na área "${targetZoneName}" — vale muito a pena trocar ideia antes de subir pro Janyel!`,
+        },
+      ],
+    };
+  }
+
+  // Quando o outro colega não está no andar nesta run, o NPC atual fala sozinho sobre ele
   return {
     topic: `${entry.topic} (Colega em Home Office hoje)`,
     lines: [
@@ -633,11 +768,10 @@ export function getNpcPerspectiveOnColleague(
         ? [
             {
               speaker: speakerId,
-              text: `Hoje o pessoal está em escala rotativa, mas da última vez o comentário foi: "${otherLine.text}"`,
+              text: `Hoje ${targetNpc.name} está em escala rotativa, mas da última vez o comentário foi: "${otherLine.text}"`,
             },
           ]
         : []),
     ],
   };
 }
-

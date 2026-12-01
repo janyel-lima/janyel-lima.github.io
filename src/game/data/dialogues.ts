@@ -163,7 +163,7 @@ export const QUEST_TEMPLATES: Record<NpcId, Quest> = {
     npcId: 'khajiit',
     title: 'O Cartucho de Tinta Estelar',
     summary:
-      "Conclua as 3 etapas de J'Zargo-Tech: colete cabos de silício nos arquivos, recupere o Cartucho na Impressora 3D e resfrie o núcleo na Copa Express.",
+      "Conclua as 3 etapas de M'aiq, o Verdadeiro: colete cabos de silício nos arquivos, recupere o Cartucho na Impressora 3D e resfrie o núcleo na Copa Express.",
     status: 'available',
     bossTriggerStep: 'boss-khajiit-printer',
     subObjectivesPassed: 0,
@@ -206,7 +206,7 @@ export const QUEST_TEMPLATES: Record<NpcId, Quest> = {
     npcId: 'helena',
     title: 'Ritmo da Sprint Perfeita',
     summary:
-      'Execute as 3 etapas da sprint de Helena: alinhe o backlog no Open Space, analise o Quadro de Sprints e consolide a retrospectiva na Sala Executiva.',
+      'Execute as 3 etapas da sprint de Nathys Silva: alinhe o backlog no Open Space, analise o Quadro de Sprints e consolide a retrospectiva na Sala Executiva.',
     status: 'available',
     unlocksDoorId: 'door-executive-room',
     bossTriggerStep: 'boss-helena-sprint',
@@ -250,7 +250,7 @@ export const QUEST_TEMPLATES: Record<NpcId, Quest> = {
     npcId: 'bia',
     title: 'O Protótipo do Lounge',
     summary:
-      'Complete as 3 etapas criativas de Bia: resgate o Caderno no sofá do Lounge, calibre o Design System no painel de TV e recupere o esboço final na Cantina.',
+      'Complete as 3 etapas criativas de Beatriz Santos: resgate o Caderno no sofá do Lounge, calibre o Design System no painel de TV e recupere o esboço final na Cantina.',
     status: 'available',
     unlocksDoorId: 'door-main-canteen',
     bossTriggerStep: 'boss-bia-lounge',
@@ -561,14 +561,14 @@ export const NPC_RECOGNITION_GREETINGS: Record<NpcId, NpcRecognitionPack> = {
     strangerFirstTime: {
       speakerType: 'npc',
       speakerId: 'henrique',
-      speakerName: 'Henrique',
-      text: 'Com licença... você deve ser {playerName}, né? Ainda não tínhamos nos conhecido. Sou o Henrique, engenheiro sênior aqui do lado — trabalhei direto com o Janyel nos sistemas críticos.',
+      speakerName: 'Eirik Leemer',
+      text: 'Com licença... você deve ser {playerName}, né? Ainda não tínhamos nos conhecido. Sou Eirik Leemer, engenheiro sênior aqui do lado — trabalhei direto com o Janyel nos sistemas críticos.',
     },
     returningRerun: {
       speakerType: 'npc',
       speakerId: 'henrique',
-      speakerName: 'Henrique',
-      text: '{playerName}, quanto tempo! Bom ver alguém que realmente entende de código voltar ao Escritório Esquerdo. Pronto para mais uma rodada de revisão técnica?',
+      speakerName: 'Eirik Leemer',
+      text: '{playerName}, quanto tempo! Bom ver alguém que realmente entende de código voltar ao Escritório Esquerdo. Pronto para mais uma rodada de revisão técnica comigo?',
     },
     knownSameRunActive: 'Opa, {playerName}, já voltando aqui na sala? Se precisar rever alguma etapa da auditoria ou trocar ideia sobre o time, manda ver.',
     knownSameRunDone: 'Bom te ver de novo, {playerName}. Depois daquela auditoria, você já é de casa aqui no escritório.',
@@ -577,14 +577,14 @@ export const NPC_RECOGNITION_GREETINGS: Record<NpcId, NpcRecognitionPack> = {
     strangerFirstTime: {
       speakerType: 'npc',
       speakerId: 'valdir',
-      speakerName: 'Sr. Valdir',
-      text: 'Bom dia. Não me recordo de termos sido apresentados — sou o Sr. Valdir, Gerente de Engenharia e Operações. Você é {playerName}, responsável pela entrevista técnica de hoje?',
+      speakerName: 'Norberto Rosa',
+      text: 'Bom dia. Ainda não tínhamos sido apresentados — sou Norberto Rosa, Gerente de Engenharia e Operações. Você é {playerName}, responsável pela entrevista técnica de hoje?',
     },
     returningRerun: {
       speakerType: 'npc',
       speakerId: 'valdir',
-      speakerName: 'Sr. Valdir',
-      text: 'Ah, {playerName}! De volta para mais um ciclo de avaliação na Orion Corp. Confesso que aprecio sua persistência — e já sei que você gosta de métricas concretas.',
+      speakerName: 'Norberto Rosa',
+      text: 'Ah, {playerName}! De volta para mais um ciclo de avaliação na Orion Corp. Confesso que aprecio sua persistência — e já sei que você valoriza métricas concretas.',
     },
     knownSameRunActive: 'De volta à minha mesa, {playerName}? Excelente. Vamos checar como está o andamento da nossa auditoria executiva.',
     knownSameRunDone: 'Muito bem, {playerName}. Como já trabalhamos juntos hoje, pode falar abertamente — o que precisa saber sobre o time ou o candidato?',
@@ -593,48 +593,48 @@ export const NPC_RECOGNITION_GREETINGS: Record<NpcId, NpcRecognitionPack> = {
     strangerFirstTime: {
       speakerType: 'npc',
       speakerId: 'khajiit',
-      speakerName: "J'Zargo-Tech",
-      text: "Hmph... J'Zargo-Tech nunca sentiu esse perfume de recrutador antes. Quem pisa no Open Space? Ah, {playerName}! J'Zargo é o arquiteto de hardware e relíquias raras deste andar.",
+      speakerName: "M'aiq, o Verdadeiro",
+      text: "Hmph... M'aiq nunca sentiu esse perfume de recrutador antes. Quem pisa no Open Space? Ah, {playerName}! Sou M'aiq, o Verdadeiro — arquiteto de hardware e relíquias raras deste andar.",
     },
     returningRerun: {
       speakerType: 'npc',
       speakerId: 'khajiit',
-      speakerName: "J'Zargo-Tech",
-      text: "Aha! Os bigodes de J'Zargo-Tech nunca mentem — {playerName} retornou para mais uma caçada de artefatos! Um rosto conhecido sempre merece atenção especial.",
+      speakerName: "M'aiq, o Verdadeiro",
+      text: "Aha! Os bigodes de M'aiq nunca mentem — {playerName} retornou para mais uma caçada de artefatos! Um rosto conhecido sempre merece atenção especial.",
     },
-    knownSameRunActive: "J'Zargo já reconhece os passos de {playerName} de longe! Como anda a caçada pelos componentes estelares?",
-    knownSameRunDone: "Amigo {playerName} retorna! J'Zargo sempre tem fofocas técnicas sobre quem está presente no andar hoje.",
+    knownSameRunActive: "M'aiq já reconhece os passos de {playerName} de longe! Como anda a caçada pelos componentes estelares?",
+    knownSameRunDone: "Amigo {playerName} retorna! M'aiq sempre tem verdades técnicas sobre quem está presente no andar hoje.",
   },
   helena: {
     strangerFirstTime: {
       speakerType: 'npc',
       speakerId: 'helena',
-      speakerName: 'Helena',
-      text: 'Oi! Acho que ainda não nos conhecemos pessoalmente — prazer, sou a Helena, Tech Lead aqui da Orion Corp. Você é {playerName}, que vai conduzir o desafio do Janyel?',
+      speakerName: 'Nathys Silva',
+      text: 'Oi! Acho que ainda não nos conhecemos pessoalmente — prazer, sou Nathys Silva, Tech Lead aqui da Orion Corp. Você é {playerName}, que vai conduzir o desafio do Janyel?',
     },
     returningRerun: {
       speakerType: 'npc',
       speakerId: 'helena',
-      speakerName: 'Helena',
-      text: 'Ei, {playerName}! Que bom te ver de volta em outra sprint de entrevistas! Já sei do seu ritmo, então não vou pegar leve no alinhamento hoje.',
+      speakerName: 'Nathys Silva',
+      text: 'Ei, {playerName}! Que bom te ver de volta em outra sprint de entrevistas! Já conheço seu ritmo, então vamos direto ao alinhamento de hoje.',
     },
-    knownSameRunActive: 'Fala, {playerName}! Bom te ver passando pelo centro do Open Space de novo — vamos alinhar os próximos passos?',
+    knownSameRunActive: 'Fala, {playerName}! Bom te ver passando pelo Open Space de novo — vamos alinhar os próximos passos?',
     knownSameRunDone: 'Oi de novo, {playerName}! Nossa squad já confia no seu olhar. Quer conversar sobre o pessoal presente hoje?',
   },
   bia: {
     strangerFirstTime: {
       speakerType: 'npc',
       speakerId: 'bia',
-      speakerName: 'Bia',
-      text: 'Oiii! Nunca te vi por aqui antes — você é {playerName}, né?! Prazer, sou a Bia, Designer de Produto e parceira de café do Janyel. Bem-vindo ao meu canto favorito do Lounge!',
+      speakerName: 'Beatriz Santos',
+      text: 'Oiii! Nunca te vi por aqui antes — você é {playerName}, né?! Prazer, sou Beatriz Santos, Designer de Produto e parceira de café do Janyel. Bem-vindo ao meu canto favorito do Lounge!',
     },
     returningRerun: {
       speakerType: 'npc',
       speakerId: 'bia',
-      speakerName: 'Bia',
+      speakerName: 'Beatriz Santos',
       text: 'NÃO ACREDITO! {playerName} voltou pra Orion Corp! Eu já reconheci seu estilo assim que você pisou no tapete do Lounge — bora criar mais uma jogada épica!',
     },
-    knownSameRunActive: 'E aí, {playerName}! Já somos quase dupla de design hoje — precisa de uma dica das etapas ou quer fofocar sobre a equipe?',
+    knownSameRunActive: 'E aí, {playerName}! Já somos quase dupla de design hoje — precisa de uma dica das etapas ou quer conversar sobre a equipe?',
     knownSameRunDone: 'Oi de novo, {playerName}! Depois da nossa parceria no Lounge, pode perguntar qualquer coisa sobre o time ou sobre o Janyel!',
   },
   espectro: {
@@ -692,7 +692,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'npc',
         speakerId: 'kael',
         speakerName: 'Kael',
-        text: 'Fala, {playerName}! Vi o Janyel se teleportando pela recepção agora há pouco. Aquele cara usa espada arcana e código compilado na mesma frase!',
+        text: 'Vi o Janyel se teleportando pela recepção agora há pouco — aquele cara mistura espada arcana com código compilado na mesma frase, e acabou desregulando nossos servidores.',
       },
       {
         speakerType: 'npc',
@@ -786,19 +786,19 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
-        text: 'Olá, {playerName}. Trabalhei com o Janyel em sistemas de mineração e gestão pública onde qualquer falha custava caro.',
+        speakerName: 'Eirik Leemer',
+        text: 'Passei anos ao lado do Janyel em sistemas de mineração e gestão pública onde qualquer falha custava caro — por isso quero que você veja o código real dele antes de subir.',
       },
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Montei uma auditoria em 3 etapas: 1) levante a documentação do monolito aqui na estante do Escritório Esquerdo; 2) inspecione o Commit Histórico na Ilha Oeste; 3) valide o Benchmark de produção na Ilha Leste.',
       },
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Cada etapa bem-sucedida eleva o rigor do seu equipamento (Protótipo → MVP → Lendário). Pronto para auditar código de verdade?',
         choices: [
           {
@@ -816,7 +816,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Continue a auditoria, {playerName}: Estante do Escritório Esquerdo → Ilha Oeste → Ilha Leste. Me traga o diagnóstico completo quando fechar as 3 etapas.',
       },
     ],
@@ -831,7 +831,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 11,
-        text: 'Se o Henrique te mandou ver meu código real em vez de teste de lousa, {playerName}, essa entrevista acaba de ficar muito interessante.',
+        text: 'Se o Eirik Leemer te mandou ver meu código real em vez de teste de lousa, {playerName}, essa entrevista acaba de ficar muito interessante.',
       },
     ],
     bossFinalNote: [
@@ -846,7 +846,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Auditoria impecável — 3/3 aprovadas sem um único warning! Você dominou a técnica de Duas Mãos e conquistou um Artefato Lendário forjado sob medida!',
       },
     ],
@@ -854,7 +854,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Excelente entrega de MVP (2/3 etapas aprovadas), {playerName}! Liberei a técnica de Duas Mãos completa e um equipamento MVP robusto com a passiva preservada.',
       },
     ],
@@ -862,7 +862,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Conseguiu validar apenas 1 de 3 etapas, {playerName}. Vou te entregar um Protótipo funcional e a passiva de Duas Mãos para ajudar na entrevista.',
       },
     ],
@@ -870,7 +870,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Os testes quebraram nas 3 etapas, {playerName}... Não posso assinar nenhum artefato com a branch vermelha. Prepare-se bem porque o Janyel percebeu!',
       },
     ],
@@ -881,19 +881,19 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
-        text: 'Muito bem, {playerName}. Como gerente, não avalio discurso — avalio entrega, governança e retorno mensurável.',
+        speakerName: 'Norberto Rosa',
+        text: 'Aqui na diretoria não avaliamos discurso bonito — avaliamos entrega, governança e retorno mensurável antes de qualquer contratação.',
       },
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Liberei seu crachá para a Sala Executiva. Sua auditoria tem 3 marcos: 1) Livro de Compliance no balcão da Recepção; 2) Dossiê de Métricas na mesa do conselho; 3) Painel de Metas na credenza executiva.',
       },
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Entregue 2/3 para um MVP executivo ou 3/3 para o pacote Lendário completo com Empunhadura Dupla — que permite empunhar 2 armas simultaneamente!',
         choices: [
           {
@@ -911,7 +911,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Foco nos 3 marcos executivos, {playerName}: Compliance na Recepção → Dossiê na Sala Executiva → Painel de Metas na Credenza.',
       },
     ],
@@ -920,7 +920,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 2,
-        text: 'O Sr. Valdir te colocou para ler planilhas de ROI? Espero que tenha notado a certificação Lean Six Sigma Green Belt ali no rodapé, {playerName}.',
+        text: 'O Norberto Rosa te colocou para ler planilhas de ROI? Espero que tenha notado a certificação Lean Six Sigma Green Belt ali no rodapé, {playerName}.',
       },
       {
         speakerType: 'boss',
@@ -934,14 +934,14 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 0,
-        text: 'Aprovação direta do painel executivo... Valdir raramente assina embaixo tão rápido. Vamos ver se você sustenta esses números em combate.',
+        text: 'Aprovação direta do painel executivo... Norberto Rosa raramente assina embaixo tão rápido. Vamos ver se você sustenta esses números em combate.',
       },
     ],
     turnIn: [
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Auditoria nota 10 — 3 de 3 marcos batidos! Você agora domina a Empunhadura Dupla completa (2ª arma na Mão 2) e recebe o Artefato Lendário do conselho!',
       },
     ],
@@ -949,7 +949,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Entrega executiva sólida (2/3 etapas aprovadas), {playerName}. Aprovo a Empunhadura Dupla e libero a versão MVP do artefato do conselho!',
       },
     ],
@@ -957,7 +957,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Apenas 1 de 3 marcos bateu a meta, {playerName}. Libero a passiva de Empunhadura Dupla e um Protótipo — mas capriche melhor diante do candidato.',
       },
     ],
@@ -965,7 +965,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Zero indicadores validados nas 3 etapas, {playerName}. O conselho vetou a verba e o candidato ganhou confiança extra com esse tropeço.',
       },
     ],
@@ -976,19 +976,19 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
-        text: "Aproxime-se, {playerName}... J'Zargo-Tech observa que você busca vencer o mago da sala superior.",
+        speakerName: "M'aiq, o Verdadeiro",
+        text: "M'aiq observa que você pretende desafiar o mago da sala superior — mas sem velocidade e relíquias afinadas, a lâmina dele corta até o vento.",
       },
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
+        speakerName: "M'aiq, o Verdadeiro",
         text: "Para forjar o segredo do 3-Arrow, cumpra 3 passos ágeis: 1) pegue Cabos de Silício nos arquivos do Open Space; 2) resgate o Cartucho de Tinta Estelar na Impressora 3D; 3) resfrie o núcleo na Copa Express.",
       },
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
+        speakerName: "M'aiq, o Verdadeiro",
         text: "Dois acertos rendem um belo MVP felino; três acertos trazem a glória Lendária de Elsweyr! Aceita a caçada?",
         choices: [
           {
@@ -1006,7 +1006,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
+        speakerName: "M'aiq, o Verdadeiro",
         text: "Siga o rastro brilhante, {playerName}: Arquivos Leste → Impressora 3D → Copa Express. Volte com o cartucho estabilizado!",
       },
     ],
@@ -1015,7 +1015,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 6,
-        text: "Você está fazendo side-quest em três etapas para o J'Zargo-Tech no meio do processo seletivo, {playerName}?!",
+        text: "Você está fazendo side-quest em três etapas para M'aiq, o Verdadeiro no meio do processo seletivo, {playerName}?!",
       },
       {
         speakerType: 'boss',
@@ -1036,15 +1036,15 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
-        text: "BRILHO ESTELAR PERFEITO! 3 de 3 etapas dignas de uma lenda! Domine o 3-Arrow completo e leve este Artefato Lendário de J'Zargo-Tech, {playerName}!",
+        speakerName: "M'aiq, o Verdadeiro",
+        text: "BRILHO ESTELAR PERFEITO! 3 de 3 etapas dignas de uma lenda! Domine o 3-Arrow completo e leve este Artefato Lendário de M'aiq, o Verdadeiro, {playerName}!",
       },
     ],
     turnInMvp: [
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
+        speakerName: "M'aiq, o Verdadeiro",
         text: "Muito bom, {playerName}! Duas de três etapas precisas rendem o 3-Arrow completo e uma relíquia MVP afiadíssima!",
       },
     ],
@@ -1052,15 +1052,15 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
-        text: "Apenas uma etapa brilhou, {playerName}... J'Zargo não quebra promessas: leve a passiva Olhos de Elsweyr e este Protótipo veloz.",
+        speakerName: "M'aiq, o Verdadeiro",
+        text: "Apenas uma etapa brilhou, {playerName}... M'aiq nunca quebra promessas: leve a passiva Olhos de Elsweyr e este Protótipo veloz.",
       },
     ],
     turnInFailed: [
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
+        speakerName: "M'aiq, o Verdadeiro",
         text: "A tinta estelar secou nas 3 etapas, {playerName}! Sem acordo desta vez — e o mago lá de cima já sentiu o cheiro do fracasso.",
       },
     ],
@@ -1071,19 +1071,19 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
-        text: 'Que bom te encontrar, {playerName}. Como Tech Lead, posso te dizer que entrevistar um dev sênior de verdade exige cadência e liderança.',
+        speakerName: 'Nathys Silva',
+        text: 'Entrevistar um dev sênior de verdade exige cadência, visão de squad e liderança prática — e preparei uma simulação rápida para testar isso com você.',
       },
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'Liberei a Sala Executiva para você conduzir nossa sprint em 3 marcos: 1) alinhe o backlog no Totem Central do Open Space; 2) revise o Quadro de Sprints na Sala Executiva; 3) feche a Retrospectiva no nicho norte.',
       },
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'Se fechar 2/3 já sai com MVP + Grito de Sprint; com 3/3 eu te entrego o Artefato Lendário de liderança completo!',
         choices: [
           {
@@ -1101,7 +1101,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'Mantenha o ritmo da sprint, {playerName}: Totem Central → Quadro de Sprints (Executiva) → Retrospectiva Executiva.',
       },
     ],
@@ -1110,7 +1110,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 0,
-        text: 'Analisando nossa velocidade de entregas com a Helena, {playerName}? Repare que a previsibilidade nunca caiu nem em semanas de crise.',
+        text: 'Analisando nossa velocidade de entregas com a Nathys Silva, {playerName}? Repare que a previsibilidade nunca caiu nem em semanas de crise.',
       },
       {
         speakerType: 'boss',
@@ -1124,14 +1124,14 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 10,
-        text: 'Uma retrospectiva objetiva sem caça às bruxas — Helena escolheu bem quem colocar na banca hoje, {playerName}.',
+        text: 'Uma retrospectiva objetiva sem caça às bruxas — Nathys Silva escolheu bem quem colocar na banca hoje, {playerName}.',
       },
     ],
     turnIn: [
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'SPRINT PERFEITA (3/3), {playerName}! Leve o Grito de Sprint completo e o Artefato Lendário de liderança — você está pronto para conduzir a sala!',
       },
     ],
@@ -1139,7 +1139,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'Ótimo ritmo de entrega! Com 2 de 3 etapas aprovadas você garantiu o Grito de Sprint e um Artefato MVP muito consistente!',
       },
     ],
@@ -1147,7 +1147,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'A sprint escorregou em duas etapas, {playerName}, mas fechamos 1 entrega válida. Leve a passiva Cadência de Squad e este Protótipo tático!',
       },
     ],
@@ -1155,7 +1155,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'O backlog travou nas 3 etapas, {playerName}... Não houve entrega utilizável desta vez. Recupere o fôlego antes de subir para o Janyel.',
       },
     ],
@@ -1166,19 +1166,19 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
-        text: 'Ei, {playerName}! Todo mundo aqui acha que o Janyel é só back-end pesado, mas você viu o cuidado dele com UX, animações e front-end em Vue 3?',
+        speakerName: 'Beatriz Santos',
+        text: 'Todo mundo aqui acha que o Janyel é só back-end pesado, mas se você não conhecer o cuidado dele com UX, animações e front-end em Vue 3, vai perder metade da história!',
       },
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Preciso da sua ajuda em 3 passos criativos (e já destranquei a Cantina Principal!): 1) resgate meu Caderno nos sofás do Lounge; 2) calibre a paleta no Painel de TV do Lounge; 3) pegue nosso guardanapo de esboço final na Cantina!',
       },
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Com 2 etapas fechadas você já ganha o Overclock Criativo e um MVP lindo — e com 3/3 sai o Artefato Lendário completo!',
         choices: [
           {
@@ -1196,7 +1196,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Nossa trilha criativa, {playerName}: Sofá do Lounge → Painel de TV do Lounge → Mesa da Cantina Principal. Vai que é sua!',
       },
     ],
@@ -1205,7 +1205,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 1,
-        text: 'Olha só, calibrando o Design System com a Bia! Foi daquela parceria que saiu metade da identidade visual do meu portfólio.',
+        text: 'Olha só, calibrando o Design System com a Beatriz Santos! Foi daquela parceria que saiu metade da identidade visual do meu portfólio.',
       },
       {
         speakerType: 'boss',
@@ -1226,7 +1226,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'UAAAU, 3 DE 3 IMPECÁVEIS, {playerName}!! Toma aqui o Overclock Criativo e o Artefato Lendário completo — arrasa lá na sala do Janyel!',
       },
     ],
@@ -1234,7 +1234,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Ficou super estiloso, {playerName}! Duas de três etapas deram certo — você leva o Overclock Criativo e um Artefato MVP pronto para produção!',
       },
     ],
@@ -1242,7 +1242,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Poxa, só 1 etapa fechou redondinha... Mas um bom wireframe já ajuda! Toma a passiva de inspiração e um Protótipo criativo, {playerName}!',
       },
     ],
@@ -1250,7 +1250,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Ai não... perdemos as 3 etapas e o arquivo corrompeu de vez, {playerName}. Sem artefato hoje, mas não desiste da entrevista!',
       },
     ],
@@ -1262,7 +1262,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'npc',
         speakerId: 'espectro',
         speakerName: 'Espectro',
-        text: 'Brrrr... {playerName}... Não cometa o mesmo erro que eu cometi em 2019. Achei que seria "só uma conversa rápida de alinhamento".',
+        text: 'Escute meu aviso antes de subir: não cometa o mesmo erro que eu cometi em 2019, quando achei que seria "só uma conversa rápida de alinhamento".',
       },
       {
         speakerType: 'npc',
@@ -1357,7 +1357,7 @@ export const NPC_QUEST_DIALOGUES: Record<NpcId, NpcQuestDialoguePack> = {
         speakerType: 'npc',
         speakerId: 'cida',
         speakerName: 'Dona Cida',
-        text: 'Ai, {playerName}, meu bem! Você está com cara de quem veio direto de três reuniões seguidas sem tomar um cafezinho decente!',
+        text: 'Olhando bem, você está com cara de quem saiu direto de três reuniões seguidas sem tomar um cafezinho decente — assim ninguém aguenta entrevista técnica!',
       },
       {
         speakerType: 'npc',
@@ -1881,19 +1881,19 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
           { id: 'hen-s3-mag', label: 'Otimizar o garbage collector e o pool de conexões', styleTag: 'MAG', statKey: 'mag', dc: 13, affinityBoost: 'magic' },
           { id: 'hen-s3-spd', label: 'Acertar o rollback preventivo caso a latência oscile', styleTag: 'SPD', statKey: 'spd', dc: 13, affinityBoost: 'ranged' },
         ],
-        successText: 'Pipeline 100% verde e latência mínima comprovada! Retorne a Henrique!',
-        failText: 'O benchmark estourou o timeout no final! Volte a Henrique para consolidar o resultado.',
+        successText: 'Pipeline 100% verde e latência mínima comprovada! Retorne a Eirik Leemer!',
+        failText: 'O benchmark estourou o timeout no final! Volte a Eirik Leemer para consolidar o resultado.',
       },
     ],
-    partialSummary: '1/3 etapas aprovadas — Henrique entregou um Protótipo técnico.',
-    mvpSummary: '2/3 etapas aprovadas — Henrique liberou um Artefato MVP sólido.',
+    partialSummary: '1/3 etapas aprovadas — Eirik Leemer entregou um Protótipo técnico.',
+    mvpSummary: '2/3 etapas aprovadas — Eirik Leemer liberou um Artefato MVP sólido.',
     failSummary: '0/3 etapas aprovadas — a auditoria técnica falhou completamente.',
     failBossExpression: 7,
     partialDialogue: [
       {
         speakerType: 'npc',
         speakerId: 'henrique',
-        speakerName: 'Henrique',
+        speakerName: 'Eirik Leemer',
         text: 'Conseguiu fechar só 1 etapa, {playerName}. Fica com esse Protótipo e a passiva pra ajudar.',
       },
     ],
@@ -1947,19 +1947,19 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
           { id: 'val-s3-mag', label: 'Projetar o retorno arcano de 12 meses nos dashboards', styleTag: 'MAG', statKey: 'mag', dc: 13, affinityBoost: 'magic' },
           { id: 'val-s3-spd', label: 'Fechar o parecer antes do encerramento do pregão interno', styleTag: 'SPD', statKey: 'spd', dc: 13, affinityBoost: 'ranged' },
         ],
-        successText: 'Parecer executivo aprovado! Volte ao Sr. Valdir para receber sua recompensa!',
-        failText: 'O conselho pediu revisão no parecer! Retorne ao Sr. Valdir para encerrar a auditoria.',
+        successText: 'Parecer executivo aprovado! Volte a Norberto Rosa para receber sua recompensa!',
+        failText: 'O conselho pediu revisão no parecer! Retorne a Norberto Rosa para encerrar a auditoria.',
       },
     ],
-    partialSummary: '1/3 etapas aprovadas — Sr. Valdir liberou um Protótipo executivo.',
-    mvpSummary: '2/3 etapas aprovadas — Sr. Valdir aprovou um Artefato MVP executivo.',
+    partialSummary: '1/3 etapas aprovadas — Norberto Rosa liberou um Protótipo executivo.',
+    mvpSummary: '2/3 etapas aprovadas — Norberto Rosa aprovou um Artefato MVP executivo.',
     failSummary: '0/3 etapas aprovadas — o conselho reprovou a auditoria.',
     failBossExpression: 3,
     partialDialogue: [
       {
         speakerType: 'npc',
         speakerId: 'valdir',
-        speakerName: 'Sr. Valdir',
+        speakerName: 'Norberto Rosa',
         text: 'Faltou profundidade nos indicadores, {playerName}. Libero apenas um protótipo.',
       },
     ],
@@ -1985,7 +1985,7 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
     stepPacks: [
       {
         stepTitle: 'Etapa 1/3 · Cabos de Silício Raro',
-        prompt: 'Nos Arquivos do Open Space está escondida a caixa de fibra óptica de J’Zargo-Tech:',
+        prompt: "Nos Arquivos do Open Space está escondida a caixa de fibra óptica de M'aiq, o Verdadeiro:",
         options: [
           { id: 'kha-s1-atk', label: 'Empurrar o arquivo metálico pesado para alcançar a caixa', styleTag: 'ATK', statKey: 'atk', dc: 12, affinityBoost: 'melee' },
           { id: 'kha-s1-mag', label: 'Detectar o pulso mágico dos cabos banhados a ouro', styleTag: 'MAG', statKey: 'mag', dc: 12, affinityBoost: 'magic' },
@@ -2013,20 +2013,20 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
           { id: 'kha-s3-mag', label: 'Condensar o brilho estelar com feitiço de contenção', styleTag: 'MAG', statKey: 'mag', dc: 13, affinityBoost: 'magic' },
           { id: 'kha-s3-spd', label: 'Acoplar o cartucho no gelo seco em ritmo cirúrgico', styleTag: 'SPD', statKey: 'spd', dc: 13, affinityBoost: 'ranged' },
         ],
-        successText: 'Núcleo estabilizado com brilho perfeito! Volte a J’Zargo-Tech!',
-        failText: 'Parte da tinta evaporou na bancada! Retorne a J’Zargo-Tech para avaliar o resultado.',
+        successText: "Núcleo estabilizado com brilho perfeito! Volte a M'aiq, o Verdadeiro!",
+        failText: "Parte da tinta evaporou na bancada! Retorne a M'aiq, o Verdadeiro para avaliar o resultado.",
       },
     ],
-    partialSummary: '1/3 etapas aprovadas — J’Zargo-Tech entregou um Protótipo felino.',
-    mvpSummary: '2/3 etapas aprovadas — J’Zargo-Tech forjou um Artefato MVP veloz.',
+    partialSummary: "1/3 etapas aprovadas — M'aiq, o Verdadeiro entregou um Protótipo felino.",
+    mvpSummary: "2/3 etapas aprovadas — M'aiq, o Verdadeiro forjou um Artefato MVP veloz.",
     failSummary: '0/3 etapas aprovadas — a tinta estelar se perdeu.',
     failBossExpression: 5,
     partialDialogue: [
       {
         speakerType: 'npc',
         speakerId: 'khajiit',
-        speakerName: "J'Zargo-Tech",
-        text: "J'Zargo entrega este protótipo felino pela etapa concluída, {playerName}.",
+        speakerName: "M'aiq, o Verdadeiro",
+        text: "M'aiq entrega este protótipo felino pela etapa concluída, {playerName}.",
       },
     ],
     failDialogue: [
@@ -2034,7 +2034,7 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
         speakerType: 'boss',
         speakerName: 'Janyel Lima',
         bossExpression: 5,
-        text: 'Perdeu a mão negociando com um Khajiit? Amador.',
+        text: "Perdeu a mão negociando com M'aiq, o Verdadeiro? Amador.",
       },
     ],
   },
@@ -2079,19 +2079,19 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
           { id: 'hel-s3-mag', label: 'Documentar aprendizados arquiteturais para toda a empresa', styleTag: 'MAG', statKey: 'mag', dc: 13, affinityBoost: 'magic' },
           { id: 'hel-s3-spd', label: 'Definir ações rápidas e mensuráveis para a próxima sprint', styleTag: 'SPD', statKey: 'spd', dc: 13, affinityBoost: 'ranged' },
         ],
-        successText: 'Plano de liderança consolidado! Volte para Helena receber sua recompensa!',
-        failText: 'A retrospectiva terminou sem consenso! Retorne a Helena para encerrar a sprint.',
+        successText: 'Plano de liderança consolidado! Volte para Nathys Silva receber sua recompensa!',
+        failText: 'A retrospectiva terminou sem consenso! Retorne a Nathys Silva para encerrar a sprint.',
       },
     ],
-    partialSummary: '1/3 etapas aprovadas — Helena entregou um Protótipo tático.',
-    mvpSummary: '2/3 etapas aprovadas — Helena aprovou um Artefato MVP de liderança.',
+    partialSummary: '1/3 etapas aprovadas — Nathys Silva entregou um Protótipo tático.',
+    mvpSummary: '2/3 etapas aprovadas — Nathys Silva aprovou um Artefato MVP de liderança.',
     failSummary: '0/3 etapas aprovadas — a sprint estourou sem entrega.',
     failBossExpression: 7,
     partialDialogue: [
       {
         speakerType: 'npc',
         speakerId: 'helena',
-        speakerName: 'Helena',
+        speakerName: 'Nathys Silva',
         text: 'Fechamos apenas 1 etapa válida, {playerName}. Leve este protótipo e a passiva.',
       },
     ],
@@ -2117,7 +2117,7 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
     stepPacks: [
       {
         stepTitle: 'Etapa 1/3 · Caderno de Ideias do Lounge',
-        prompt: 'O tablet e o caderno de Bia estão quase escorregando sob o sofá do Lounge:',
+        prompt: 'O tablet e o caderno de Beatriz Santos estão quase escorregando sob o sofá do Lounge:',
         options: [
           { id: 'bia-s1-atk', label: 'Erguer o canto do sofá com firmeza e puxar o estojo inteiro', styleTag: 'ATK', statKey: 'atk', dc: 12, affinityBoost: 'melee' },
           { id: 'bia-s1-mag', label: 'Sincronizar o backup na nuvem antes de mover o tablet', styleTag: 'MAG', statKey: 'mag', dc: 12, affinityBoost: 'magic' },
@@ -2139,25 +2139,25 @@ export const NPC_QUEST_OUTCOME_SCRIPTS: Record<NpcId, NpcOutcomeScript> = {
       },
       {
         stepTitle: 'Etapa 3/3 · Guardanapo de Esboço na Cantina',
-        prompt: 'Na mesa da Cantina Principal está o lendário guardanapo rabiscado por Bia e Janyel:',
+        prompt: 'Na mesa da Cantina Principal está o lendário guardanapo rabiscado por Beatriz Santos e Janyel:',
         options: [
           { id: 'bia-s3-atk', label: 'Proteger a mesa e plastificar o esboço com segurança', styleTag: 'ATK', statKey: 'atk', dc: 13, affinityBoost: 'melee' },
           { id: 'bia-s3-mag', label: 'Vetorizar o rabisco instantaneamente com foco arcano', styleTag: 'MAG', statKey: 'mag', dc: 13, affinityBoost: 'magic' },
           { id: 'bia-s3-spd', label: 'Capturar o guardanapo antes que a brisa da cantina leve', styleTag: 'SPD', statKey: 'spd', dc: 13, affinityBoost: 'ranged' },
         ],
-        successText: 'Esboço lendário salvo! Volte para Bia receber sua recompensa criativa!',
-        failText: 'O guardanapo borrou na borda! Retorne a Bia para ver o resultado final.',
+        successText: 'Esboço lendário salvo! Volte para Beatriz Santos receber sua recompensa criativa!',
+        failText: 'O guardanapo borrou na borda! Retorne a Beatriz Santos para ver o resultado final.',
       },
     ],
-    partialSummary: '1/3 etapas aprovadas — Bia montou um Protótipo criativo.',
-    mvpSummary: '2/3 etapas aprovadas — Bia finalizou um Artefato MVP estiloso.',
+    partialSummary: '1/3 etapas aprovadas — Beatriz Santos montou um Protótipo criativo.',
+    mvpSummary: '2/3 etapas aprovadas — Beatriz Santos finalizou um Artefato MVP estiloso.',
     failSummary: '0/3 etapas aprovadas — os arquivos criativos se perderam.',
     failBossExpression: 2,
     partialDialogue: [
       {
         speakerType: 'npc',
         speakerId: 'bia',
-        speakerName: 'Bia',
+        speakerName: 'Beatriz Santos',
         text: 'Salvamos 1 etapa, {playerName}! Leva este protótipo criativo pra te ajudar!',
       },
     ],

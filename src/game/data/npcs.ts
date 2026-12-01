@@ -33,7 +33,7 @@ export const NPCS: Record<NpcId, NPC> = {
   },
   henrique: {
     id: 'henrique',
-    name: 'Henrique',
+    name: 'Eirik Leemer',
     roleTitle: 'Engenheiro Sênior (Antigo Colega)',
     archetype: 'Veterano de Código & Mestre de Duas Mãos',
     personality:
@@ -55,7 +55,7 @@ export const NPCS: Record<NpcId, NPC> = {
   },
   valdir: {
     id: 'valdir',
-    name: 'Sr. Valdir',
+    name: 'Norberto Rosa',
     roleTitle: 'Gerente de Engenharia & Operações',
     archetype: 'Estrategista Corporativo & Mestre da Empunhadura Dupla',
     personality:
@@ -78,11 +78,11 @@ export const NPCS: Record<NpcId, NPC> = {
   },
   khajiit: {
     id: 'khajiit',
-    name: "J'Zargo-Tech",
+    name: "M'aiq, o Verdadeiro",
     roleTitle: 'Arquiteto de Hardware & Relíquias',
     archetype: 'Khajiit Engenheiro & Atirador 3-Arrow',
     personality:
-      'Enigmático, astuto e fascinado por otimização extrema. Fala na terceira pessoa e cobra favores curiosos.',
+      'Enigmático, astuto e fascinado por otimização extrema. Fala na terceira pessoa e guarda verdades curiosas.',
     primaryAffinity: 'ranged',
     secondaryAffinity: 'magic',
     faceIndex: NPC_SPRITE_MAP.khajiit.faceIndex,
@@ -96,11 +96,11 @@ export const NPCS: Record<NpcId, NPC> = {
     skillId: 'skill-triple-arrow',
     artifactIds: ['art-khajiit-bow', 'art-khajiit-accessory', 'art-khajiit-boots'],
     shortGreeting:
-      "J'Zargo-Tech sente o cheiro de recrutador corajoso... {playerName} tem moedas, ou prefere trocar um pequeno favor por precisão letal?",
+      "M'aiq sente o cheiro de recrutador corajoso... {playerName} tem moedas, ou prefere trocar um pequeno favor por precisão letal?",
   },
   helena: {
     id: 'helena',
-    name: 'Helena',
+    name: 'Nathys Silva',
     roleTitle: 'Tech Lead & Líder de Produto',
     archetype: 'Comandante de Squad & Grito de Sprint',
     personality:
@@ -113,17 +113,17 @@ export const NPCS: Record<NpcId, NPC> = {
       col: NPC_SPRITE_MAP.helena.staticCol,
     },
     spawnZoneId: 'open-space',
-    spawnPosition: { x: 0.48, y: 0.30 },
+    spawnPosition: { x: 0.535, y: 0.302 },
     questId: 'quest-helena',
     skillId: 'skill-sprint-shout',
     artifactIds: ['art-helena-sword', 'art-helena-armor', 'art-helena-boots'],
     unlocksDoorId: 'door-executive-room',
     shortGreeting:
-      'Olá, {playerName}! Se quiser acompanhar o ritmo do Janyel na entrevista, precisa dominar a cadência de uma sprint de verdade.',
+      'Se quiser acompanhar o ritmo do Janyel na entrevista, {playerName}, precisa dominar a cadência de uma sprint de verdade.',
   },
   bia: {
     id: 'bia',
-    name: 'Bia',
+    name: 'Beatriz Santos',
     roleTitle: 'Designer de Produto & Amiga do Candidato',
     archetype: 'Criativa Dinâmica & Overclock Criativo',
     personality:

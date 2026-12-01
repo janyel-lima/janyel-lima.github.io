@@ -164,7 +164,7 @@ export const MAP_DOORS: MapDoor[] = [
     lockedByDefault: true,
     requiredQuestNpcId: 'valdir',
     lockedMessage:
-      'Sala Executiva restrita à liderança. Obtenha autorização de gestão (Sr. Valdir ou Helena) para entrar.',
+      'Sala Executiva restrita à liderança. Obtenha autorização de gestão (Norberto Rosa ou Nathys Silva) para entrar.',
   },
   {
     id: 'door-boss-office',
@@ -359,7 +359,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     description: 'Ponto de rede do Open Space capaz de estabilizar a carga arcana dos cristais sem superaquecer.',
   },
 
-  // --- HENRIQUE (3 SUB-OBJETIVOS: Escritório Esq -> Ilha NW/SW -> Ilha NE/SE) ---
+  // --- EIRIK LEEMER (3 SUB-OBJETIVOS: Escritório Esq -> Ilha NW/SW -> Ilha NE/SE) ---
   {
     id: 'obj-henrique-step1',
     name: 'Estante de Arquitetura Legada',
@@ -370,7 +370,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'henrique',
     structureLabel: 'Estante do Escritório Esquerdo',
     promptLabel: 'Etapa 1/3: Levantar Documentação do Monolito',
-    description: 'Pastas técnicas arquivadas por Henrique detalhando a migração arquitetural do sistema antigo.',
+    description: 'Pastas técnicas arquivadas por Eirik Leemer detalhando a migração arquitetural do sistema antigo.',
   },
   {
     id: 'obj-legacy-repo',
@@ -398,7 +398,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     description: 'Estação de testes de carga que comprova zero regressões após a refatoração de Janyel.',
   },
 
-  // --- SR. VALDIR (3 SUB-OBJETIVOS: Balcão Recepção -> Mesa Executiva -> Credenza Executiva) ---
+  // --- NORBERTO ROSA (3 SUB-OBJETIVOS: Balcão Recepção -> Mesa Executiva -> Credenza Executiva) ---
   {
     id: 'obj-valdir-step1',
     name: 'Livro de Auditoria da Recepção',
@@ -409,7 +409,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'valdir',
     structureLabel: 'Balcão ORION CORP',
     promptLabel: 'Etapa 1/3: Conferir Protocolo de Compliance',
-    description: 'Registro de governança corporativa exigido pelo Sr. Valdir antes da auditoria executiva.',
+    description: 'Registro de governança corporativa exigido por Norberto Rosa antes da auditoria executiva.',
   },
   {
     id: 'obj-kpi-dossier',
@@ -434,10 +434,10 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'valdir',
     structureLabel: 'Credenza TV Executiva',
     promptLabel: 'Etapa 3/3: Aprovar Parecer Executivo de Vaga',
-    description: 'Tela executiva com os KPIs trimestrais que selam o aval gerencial do Sr. Valdir.',
+    description: 'Tela executiva com os KPIs trimestrais que selam o aval gerencial de Norberto Rosa.',
   },
 
-  // --- J'ZARGO-TECH / KHAJIIT (3 SUB-OBJETIVOS: Arquivos -> Impressora 3D -> Copa Express) ---
+  // --- M'AIQ, O VERDADEIRO / KHAJIIT (3 SUB-OBJETIVOS: Arquivos -> Impressora 3D -> Copa Express) ---
   {
     id: 'obj-khajiit-step1',
     name: 'Caixa de Fibra Óptica Esquecida',
@@ -448,7 +448,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'khajiit',
     structureLabel: 'Arquivos do Open Space',
     promptLabel: 'Etapa 1/3: Coletar Cabos de Silício Raro',
-    description: 'Componentes contrabandeados que J’Zargo escondeu junto aos arquivos do Open Space.',
+    description: "Componentes contrabandeados que M'aiq escondeu junto aos arquivos do Open Space.",
   },
   {
     id: 'obj-khajiit-relic',
@@ -461,7 +461,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     structureLabel: 'Impressora Multifuncional',
     promptLabel: 'Etapa 2/3: Recuperar Cartucho de Tinta Estelar',
     description:
-      'Um componente raro contrabandeado para a impressora do fundo do Open Space. J’Zargo-Tech paga caro em artefatos por isso.',
+      "Um componente raro contrabandeado para a impressora do fundo do Open Space. M'aiq, o Verdadeiro paga caro em artefatos por isso.",
   },
   {
     id: 'obj-khajiit-step3',
@@ -473,10 +473,10 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'khajiit',
     structureLabel: 'Bancada da Copa Express',
     promptLabel: 'Etapa 3/3: Resfriar Núcleo do Cartucho',
-    description: 'Área de resfriamento improvisada na Copa Express para estabilizar a tinta estelar de J’Zargo.',
+    description: "Área de resfriamento improvisada na Copa Express para estabilizar a tinta estelar de M'aiq.",
   },
 
-  // --- HELENA (3 SUB-OBJETIVOS: Corredor Central -> Quadro de Sprint -> Mesa Executiva NW) ---
+  // --- NATHYS SILVA (3 SUB-OBJETIVOS: Corredor Central -> Quadro de Sprint -> Mesa Executiva NW) ---
   {
     id: 'obj-helena-step1',
     name: 'Totem de Daily da Squad',
@@ -500,7 +500,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     structureLabel: 'Sala Executiva (Parede Oeste)',
     promptLabel: 'Etapa 2/3: Analisar Velocidade das Sprints',
     description:
-      'Gráficos de burndown impecáveis da equipe que Helena liderou ao lado de Janyel.',
+      'Gráficos de burndown impecáveis da equipe que Nathys Silva liderou ao lado de Janyel.',
   },
   {
     id: 'obj-helena-step3',
@@ -512,10 +512,10 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'helena',
     structureLabel: 'Nicho Norte da Sala Executiva',
     promptLabel: 'Etapa 3/3: Consolidar Plano de Liderança',
-    description: 'Resumo das entregas de alto impacto usadas por Helena para calibrar sua estratégia contra o Boss.',
+    description: 'Resumo das entregas de alto impacto usadas por Nathys Silva para calibrar sua estratégia contra o Boss.',
   },
 
-  // --- BIA (3 SUB-OBJETIVOS: Lounge Sofá -> Lounge TV -> Cantina Principal) ---
+  // --- BEATRIZ SANTOS (3 SUB-OBJETIVOS: Lounge Sofá -> Lounge TV -> Cantina Principal) ---
   {
     id: 'obj-bia-sketchbook',
     name: 'Caderno de Ideias do Lounge',
@@ -527,7 +527,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     structureLabel: 'Sofá & Mesa de Centro do Lounge',
     promptLabel: 'Etapa 1/3: Resgatar Protótipo Esquecido no Sofá',
     description:
-      'Um tablet com wireframes criativos e anotações de café deixado por Bia no lounge.',
+      'Um tablet com wireframes criativos e anotações de café deixado por Beatriz Santos no lounge.',
   },
   {
     id: 'obj-bia-step2',
@@ -539,7 +539,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'bia',
     structureLabel: 'Painel de TV do Lounge',
     promptLabel: 'Etapa 2/3: Calibrar Paleta & Microinterações',
-    description: 'Painel interativo onde Bia testa contrastes, tipografia e fluidez de animações.',
+    description: 'Painel interativo onde Beatriz Santos testa contrastes, tipografia e fluidez de animações.',
   },
   {
     id: 'obj-bia-step3',
@@ -551,7 +551,7 @@ export const MAP_INTERACTABLES: MapInteractable[] = [
     requiredNpcId: 'bia',
     structureLabel: 'Mesa da Cantina Principal',
     promptLabel: 'Etapa 3/3: Recuperar Guardanapo com Esboço Final',
-    description: 'A famosa mesa da cantina onde Bia e Janyel rabiscaram o layout definitivo do produto.',
+    description: 'A famosa mesa da cantina onde Beatriz Santos e Janyel rabiscaram o layout definitivo do produto.',
   },
 
   // --- ESPECTRO (3 SUB-OBJETIVOS: Copa Express -> Mesa Reunião Pequena -> Aparador Reunião) ---

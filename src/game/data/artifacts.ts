@@ -55,7 +55,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
   },
 
   // ==========================================================================
-  // 2. HENRIQUE (Antigo Colega — Melee / Magia)
+  // 2. EIRIK LEEMER (Antigo Colega — Melee / Magia)
   // ==========================================================================
   'art-henrique-greatsword': {
     id: 'art-henrique-greatsword',
@@ -95,7 +95,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
   },
 
   // ==========================================================================
-  // 3. SR. VALDIR (Gerente — Melee / Empunhadura Dupla)
+  // 3. NORBERTO ROSA (Gerente — Melee / Empunhadura Dupla)
   // ==========================================================================
   'art-valdir-blade': {
     id: 'art-valdir-blade',
@@ -137,7 +137,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
   },
 
   // ==========================================================================
-  // 4. J'ZARGO-TECH / KHAJIIT (Distância / Magia)
+  // 4. M'AIQ, O VERDADEIRO / KHAJIIT (Distância / Magia)
   // ==========================================================================
   'art-khajiit-bow': {
     id: 'art-khajiit-bow',
@@ -162,7 +162,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
     statBonuses: { crit: 12, eva: 12, spd: 7 },
     passiveTag: 'Garante primeiro turno no início do combate contra o Boss.',
     exclusiveSkillId: 'passive-triple-arrow',
-    lore: "J'Zargo garante: nenhum recrutador pisca mais rápido com isto no pescoço.",
+    lore: "M'aiq garante: nenhum recrutador pisca mais rápido com isto no pescoço.",
   },
   'art-khajiit-boots': {
     id: 'art-khajiit-boots',
@@ -177,7 +177,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
   },
 
   // ==========================================================================
-  // 5. HELENA (Tech Lead — Melee / Suporte Tático)
+  // 5. NATHYS SILVA (Tech Lead — Melee / Suporte Tático)
   // ==========================================================================
   'art-helena-sword': {
     id: 'art-helena-sword',
@@ -217,7 +217,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
   },
 
   // ==========================================================================
-  // 6. BIA (Designer de Produto — Distância / Criatividade)
+  // 6. BEATRIZ SANTOS (Designer de Produto — Distância / Criatividade)
   // ==========================================================================
   'art-bia-bow': {
     id: 'art-bia-bow',
@@ -253,7 +253,7 @@ export const ARTIFACTS: Record<string, Artifact> = {
     rarity: 'legendary',
     statBonuses: { maxMp: 30, mag: 10, eva: 8, crit: 8 },
     passiveTag: 'Começa o combate com 25% de Pressão da Entrevista carregada.',
-    lore: 'O acessório favorito da Bia — brilha mais forte quando a criatividade fala alto.',
+    lore: 'O acessório favorito da Beatriz Santos — brilha mais forte quando a criatividade fala alto.',
   },
 
   // ==========================================================================
@@ -456,7 +456,7 @@ function adaptWeaponToClass(artifact: Artifact, classId: ClassId): { item: Artif
  * Motor de Smart-Match:
  * 1) Avalia os 3 artefatos lendários do NPC;
  * 2) Prioriza slots vagos no equipamento do jogador e afinidade compatível com a classe;
- * 3) Se o jogador possuir Empunhadura Dupla e receber arma de 1 mão (ou estiver no pool do Valdir),
+ * 3) Se o jogador possuir Empunhadura Dupla e receber arma de 1 mão (ou estiver no pool do Norberto Rosa),
  *    entrega automaticamente o par de armas na Mão 2;
  * 4) Garante que o artefato nunca destoe da classe ativa.
  */
